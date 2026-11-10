@@ -8,7 +8,7 @@ namespace Getting_Real_B1_2026
     {
         public string WorkDescription { get; set; }
         public RepairStatus Status { get; set; }
-        public Datetime CreationDate { get; set; }
+        public DateTime CreationDate { get; set; }
 
         public Repair(string workDescription)
         {

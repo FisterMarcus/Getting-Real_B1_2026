@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using Getting_Real_B1_2026.Windows;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +20,19 @@ namespace Getting_Real_B1_2026
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void btnRegistrerCykel_Click(object sender, RoutedEventArgs e)
+        {
+            CustomerWindow window = new CustomerWindow(); //Opretter en instans af objektet
+
+            window.Show();  //Vis det nye vindue
+            this.Hide();    //Skjuler den nuværende vindue
+        }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            Application.Current.Shutdown();
         }
     }
 }

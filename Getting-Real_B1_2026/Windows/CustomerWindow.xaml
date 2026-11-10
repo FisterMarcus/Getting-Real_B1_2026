@@ -5,11 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Getting_Real_B1_2026.Windows"
         mc:Ignorable="d"
-        Title="CustomerWindow" Height="450" Width="800">
+        Title="CustomerWindow" Height="450" Width="800" Closed="Window_Closed">
     <Grid>
-        <Button x:Name="btmEksisterende" Content="Eksisterende" Style="{StaticResource RoundedButton}" Margin="400,116,159,263" FontWeight="Bold" FontSize="30" FontFamily="Calibri" BorderBrush="Black" Click="btmEksisterende_Click">
-        </Button>
-        <Button x:Name="btmNy" Content="Ny" Style="{StaticResource RoundedButton}" Margin="400,289,159,92" FontWeight="Bold" FontSize="30" FontFamily="Calibri" BorderBrush="Black"></Button>
+        <Button x:Name="btnEksisterende" Content="Eksisterende" Style="{StaticResource RoundedButton}" Margin="400,116,159,263" FontWeight="Bold" FontSize="30" FontFamily="Calibri" BorderBrush="Black"/>
+        <Button x:Name="btnNy" Content="Ny" Style="{StaticResource RoundedButton}" Margin="400,289,159,92" FontWeight="Bold" FontSize="30" FontFamily="Calibri" BorderBrush="Black"></Button>
 
 
         <Image x:Name="imVekto"
@@ -45,5 +44,6 @@
         <Rectangle HorizontalAlignment="Left" Height="19" Margin="252,0,0,0" Stroke="Black" VerticalAlignment="Center" Width="1"/>
         <Rectangle HorizontalAlignment="Left" Height="19" Margin="268,0,0,0" Stroke="Black" VerticalAlignment="Center" Width="1"/>
         <Label x:Name="lKunde" Content="Vælg kundetype" HorizontalAlignment="Left" Margin="415,27,0,0" VerticalAlignment="Top" FontFamily="Calibri" FontWeight="Bold" FontSize="30"/>
+        <Button x:Name="btnTilbage" Content="Tilbage" Style="{StaticResource RoundedButton}" Margin="70,316,597,77" FontWeight="Bold" FontSize="23" FontFamily="Calibri" BorderBrush="Black" Click="btnTilbage"/>
     </Grid>
 </Window>

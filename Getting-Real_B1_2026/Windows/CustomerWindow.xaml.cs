@@ -21,5 +21,18 @@ namespace Getting_Real_B1_2026.Windows
         {
             InitializeComponent();
         }
+
+        private void btnTilbage(object sender, RoutedEventArgs e)
+        {
+            MainWindow window = new MainWindow(); //Opretter en instans af objektet
+
+            window.Show();  //Vis det nye vindue
+            this.Hide();    //Skjuler den nuværende vindue
+        }
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            Application.Current.Shutdown();
+        }
     }
 }
