@@ -7,6 +7,15 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
+        <Button x:Name="btmRegistrerCykel" Content="Registrer cykel" Style="{StaticResource RoundedButton}" Margin="279,332,280,55" FontWeight="Bold" FontSize="30" FontFamily="Calibri" BorderBrush="Black"></Button>
+
+        <Image x:Name="imVekto"
+               HorizontalAlignment="Left"
+               Height="229"
+               Margin="246,32,0,0"
+               VerticalAlignment="Top"
+               Width="314"
+               Source="/Images/VektoLogo.png"/>
 
     </Grid>
 </Window>
