@@ -7,6 +7,12 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800" Closed="Window_Closed">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="800" MinWidth="200"/>
+            <ColumnDefinition Width="5"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        
         <Button x:Name="btnRegistrerCykel" Content="Registrer cykel" Style="{StaticResource RoundedButton}" Margin="279,332,280,55" FontWeight="Bold" FontSize="30" FontFamily="Calibri" BorderBrush="Black" Click="btnRegistrerCykel_Click"></Button>
 
         <Image x:Name="imVekto"

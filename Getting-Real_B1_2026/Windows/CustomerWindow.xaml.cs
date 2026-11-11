@@ -36,5 +36,15 @@ namespace Getting_Real_B1_2026.Windows
             window.Show();  //Vis det nye vindue
             this.Hide();    //Skjuler den nuværende vindue
         }
+
+        private void btnNy_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnExisting_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
