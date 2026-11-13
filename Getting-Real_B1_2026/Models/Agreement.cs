@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Getting_Real_Domain_Layer
+namespace Getting_Real_B1_2026.Models
 {
     public class Agreement
     {
@@ -25,6 +25,11 @@ namespace Getting_Real_Domain_Layer
         {
             set { agreementNotes = value; }
             get { return agreementNotes; }
+        }
+
+        public override string ToString()
+        {
+            return $"Agreement: {AgreedPrice};{AgreedPickupDate};{AgreementNotes}";
         }
     }
 }
