@@ -16,5 +16,10 @@ namespace Getting_Real_B1_2026
             Status = RepairStatus.Oprettet;
             CreationDate = DateTime.Now;
         }
+
+        public override string ToString()
+        {
+            return $"Repair: {WorkDescription};{Status};{CreationDate}";
+        }
     }
 }
