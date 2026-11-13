@@ -23,6 +23,7 @@ namespace Getting_Real_B1_2026.Models.repo
         public Bicycle Add(int bicycleID, string brand, string model)
         {
             Bicycle bicycle = new Bicycle(bicycleID, brand, model);
+            Bicycles.Add(bicycle);
             return bicycle;
         }
 
