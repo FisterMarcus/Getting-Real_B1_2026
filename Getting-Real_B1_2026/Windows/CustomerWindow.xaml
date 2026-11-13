@@ -6,93 +6,95 @@
         xmlns:local="clr-namespace:Getting_Real_B1_2026.Windows"
         mc:Ignorable="d"
         Title="CustomerWindow" Height="450" Width="800" Closed="Window_Closed">
-    <Grid>
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="0.55*"/>
-            <ColumnDefinition Width="1*"/>
-        </Grid.ColumnDefinitions>
+    <Viewbox Stretch="Uniform">
+        <Grid Width="800" Height="450">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.55*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
 
-        <Grid.RowDefinitions>
-            <RowDefinition Height="1*"/>
-        </Grid.RowDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
 
-        <Label x:Name="lKunde" 
-               Content="Vælg kundetype" 
-               HorizontalAlignment="Center"  
-               VerticalAlignment="Top" 
-               FontFamily="Calibri" FontWeight="Bold" 
-               FontSize="30"
-               Grid.Column="1" Margin="25"/>
+            <Label x:Name="lKunde" 
+                   Content="Vælg kundetype" 
+                   HorizontalAlignment="Center"  
+                   VerticalAlignment="Top" 
+                   FontFamily="Calibri" FontWeight="Bold" 
+                   FontSize="30"
+                   Grid.Column="1" Margin="25"/>
 
-        <Button x:Name="btnExisting" 
-                Content="Eksisterende" 
-                Style="{StaticResource RoundedButton}" 
-                HorizontalAlignment="Center" 
-                VerticalAlignment="Top" 
-                Width="200" Height="50" 
-                FontWeight="Bold" FontSize="30" 
-                FontFamily="Calibri" BorderBrush="Black" 
-                Grid.Column="1" Margin="120"
-                Click="btnExisting_Click"/>
+            <Button x:Name="btnExisting" 
+                    Content="Eksisterende" 
+                    Style="{StaticResource RoundedButton}" 
+                    HorizontalAlignment="Center" 
+                    VerticalAlignment="Top" 
+                    Width="200" Height="50" 
+                    FontWeight="Bold" FontSize="30" 
+                    FontFamily="Calibri" BorderBrush="Black" 
+                    Grid.Column="1" Margin="120"
+                    Click="btnExisting_Click"/>
 
 
-        <Button x:Name="btnNy" 
-                Content="Ny" 
-                Style="{StaticResource RoundedButton}" 
-                HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                Width="200" Height="50"
-                FontWeight="Bold" FontSize="30" 
-                FontFamily="Calibri" BorderBrush="Black"
-                Grid.Column="1" Margin="120"
-                Click="btnNy_Click"/>
+            <Button x:Name="btnNy" 
+                    Content="Ny" 
+                    Style="{StaticResource RoundedButton}" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Width="200" Height="50"
+                    FontWeight="Bold" FontSize="30" 
+                    FontFamily="Calibri" BorderBrush="Black"
+                    Grid.Column="1" Margin="120"
+                    Click="btnNy_Click" IsEnabled="False"/>
         
-        <Button x:Name="btnTilbage" 
-                Content="Tilbage" 
-                Style="{StaticResource RoundedButton}" 
-                HorizontalAlignment="Center"
-                VerticalAlignment="Bottom"
-                Width="120" Height="40"
-                FontWeight="Bold" FontSize="23" 
-                FontFamily="Calibri" BorderBrush="Black" 
-                Grid.Column="0" Margin="25"
-                Click="btnTilbage_Click"/>
+            <Button x:Name="btnTilbage" 
+                    Content="Tilbage" 
+                    Style="{StaticResource RoundedButton}" 
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Bottom"
+                    Width="120" Height="40"
+                    FontWeight="Bold" FontSize="23" 
+                    FontFamily="Calibri" BorderBrush="Black" 
+                    Grid.Column="0" Margin="19"
+                    Click="btnTilbage_Click"/>
 
 
-        <Image x:Name="imVekto"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Width="200" Height="140"
-                Source="/Images/VektoLogo.png"
-                Grid.Column="0" Margin="0"
-                Grid.Row="0"/>
+            <Image x:Name="imVekto"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Width="200" Height="140"
+                    Source="/Images/VektoLogo.png"
+                    Grid.Column="0" Margin="0"
+                    Grid.Row="0"/>
 
 
-        <Rectangle HorizontalAlignment="Left" Height="153" Margin="260,40,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
-        <Rectangle HorizontalAlignment="Left" Height="129" Margin="416,424,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
-        <Rectangle HorizontalAlignment="Left" Height="34" Margin="244,374,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" RenderTransformOrigin="0,0.5">
-            <Rectangle.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform/>
-                    <RotateTransform Angle="90"/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </Rectangle.RenderTransform>
-        </Rectangle>
-        <Rectangle HorizontalAlignment="Left" Height="34" Margin="244,23,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" RenderTransformOrigin="0,0.5">
-            <Rectangle.RenderTransform>
-                <TransformGroup>
-                    <ScaleTransform/>
-                    <SkewTransform/>
-                    <RotateTransform Angle="90"/>
-                    <TranslateTransform/>
-                </TransformGroup>
-            </Rectangle.RenderTransform>
-        </Rectangle>
-        <Rectangle HorizontalAlignment="Left" Height="153" Margin="260,239,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
-        <Rectangle HorizontalAlignment="Left" Height="19" Margin="252,0,0,0" Stroke="Black" VerticalAlignment="Center" Width="1"/>
-        <Rectangle HorizontalAlignment="Left" Height="19" Margin="268,0,0,0" Stroke="Black" VerticalAlignment="Center" Width="1"/>
+            <Rectangle HorizontalAlignment="Left" Height="153" Margin="260,40,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
+            <Rectangle HorizontalAlignment="Left" Height="129" Margin="416,424,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
+            <Rectangle HorizontalAlignment="Left" Height="34" Margin="244,374,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" RenderTransformOrigin="0,0.5">
+                <Rectangle.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform/>
+                        <SkewTransform/>
+                        <RotateTransform Angle="90"/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+            <Rectangle HorizontalAlignment="Left" Height="34" Margin="244,23,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" RenderTransformOrigin="0,0.5">
+                <Rectangle.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform/>
+                        <SkewTransform/>
+                        <RotateTransform Angle="90"/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </Rectangle.RenderTransform>
+            </Rectangle>
+            <Rectangle HorizontalAlignment="Left" Height="153" Margin="260,239,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
+            <Rectangle HorizontalAlignment="Left" Height="20" Margin="252,-15,0,0" Stroke="Black" VerticalAlignment="Center" Width="1"/>
+            <Rectangle HorizontalAlignment="Left" Height="20" Margin="268,-15,0,0" Stroke="Black" VerticalAlignment="Center" Width="1"/>
         
-    </Grid>
+        </Grid>
+    </Viewbox>
 </Window>
