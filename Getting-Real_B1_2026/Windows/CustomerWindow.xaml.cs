@@ -39,7 +39,10 @@ namespace Getting_Real_B1_2026.Windows
 
         private void btnNy_Click(object sender, RoutedEventArgs e)
         {
+            RegisterBicycleWindow window = new RegisterBicycleWindow(); //Opretter en instans af objektet
 
+            window.Show();  //Vis det nye vindue
+            this.Hide();    //Skjuler den nuværende vindue
         }
 
         private void btnExisting_Click(object sender, RoutedEventArgs e)
