@@ -62,5 +62,43 @@ namespace Getting_Real_B1_2026.Models
             return bicycles;
         }
 
+        public void SaveCustomer (Customer customer)
+        {
+            using (StreamWriter writer = new StreamWriter(fileName, true)) // true betyder, at nye data tilføjes til slutningen af filen.
+                                                                           // Det sikrer, at vi kan gemme én kunde ad gangen,
+                                                                           // uden at overskrive de kunder, der allerede er gemt. cykler.
+            {
+                writer.WriteLine(customer.ToString());
+            }
+        }
+        public List<Customer> LoadCustomers()
+        {
+            List<Customer> customers = new List<Customer>();
+            using (StreamReader reader = new StreamReader(fileName))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    if (line == string.Empty)
+                    {
+                        continue;
+                    }
+                    string[] data = line.Split(";");
+
+                    if (data[0].Contains("Customer: "))
+                    {
+                        string[] split = data[0].Split("Customer: ");
+                        int.TryParse(split[1], out int customerID);
+                        string name = data[1];
+                        string phoneNumber = data[2];
+                        string email = data[3];
+
+                        Customer customer = new Customer(customerID, name, phoneNumber, email);
+                        customers.Add(customer);
+                    }
+                }
+            }
+            return customers;
+        }
     }
 }
