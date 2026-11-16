@@ -4,11 +4,11 @@ using System.Text;
 
 namespace Getting_Real_B1_2026.Models.repo
 {
-    public class BicycleReposoritory
+    public class BicycleRespositroy
     {
         private List<Bicycle> Bicycles;
 
-        public BicycleReposoritory()
+        public BicycleRespositroy()
         {
             Bicycles = new List<Bicycle>();
             InitializeRepository();

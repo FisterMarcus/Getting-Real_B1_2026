@@ -22,20 +22,20 @@
                     Style="{StaticResource RoundedButton}" 
                     HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
-                    Width="100" Height="30"
+                    Width="100" Height="32"
                     FontWeight="Bold" FontSize="15" 
                     FontFamily="Calibri" BorderBrush="Black"
-                    Grid.Column="1" Margin="0,0,91,40"/>
+                    Grid.Column="1" Margin="0,0,91,38"/>
 
             <Button x:Name="btnBack" 
                     Content="Tilbage" 
                     Style="{StaticResource RoundedButton}" 
                     HorizontalAlignment="Left"
                     VerticalAlignment="Bottom"
-                    Width="100" Height="30"
+                    Width="100" Height="32"
                     FontWeight="Bold" FontSize="15" 
                     FontFamily="Calibri" BorderBrush="Black" 
-                    Grid.Column="1" Margin="92,0,0,40"
+                    Grid.Column="1" Margin="92,0,0,38"
                     Click="btnBack_Click"/>
 
             <Image x:Name="imVekto"
@@ -69,15 +69,15 @@
                 </Rectangle.RenderTransform>
             </Rectangle>
             <Rectangle HorizontalAlignment="Left" Height="153" Margin="261,238,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
-            <Rectangle Grid.Column="1" HorizontalAlignment="Left" Height="330" Margin="23,40,0,0" Stroke="Black" VerticalAlignment="Top" Width="452"/>
-            <Label x:Name="lName" Grid.Column="1" Content="Navn:" HorizontalAlignment="Left" Margin="73,54,0,0" VerticalAlignment="Top"/>
-            <Label x:Name="lPhoneNumber" Grid.Column="1" Content="Tlf.Nummer:" HorizontalAlignment="Left" Margin="73,85,0,0" VerticalAlignment="Top"/>
+            <Rectangle Grid.Column="1" HorizontalAlignment="Left" Height="402" Margin="21,17,0,0" Stroke="Black" VerticalAlignment="Top" Width="452"/>
+            <Label x:Name="lName" Grid.Column="1" Content="Navn:" HorizontalAlignment="Left" Margin="73,33,0,0" VerticalAlignment="Top"/>
+            <Label x:Name="lPhoneNumber" Grid.Column="1" Content="Telefon nr:" HorizontalAlignment="Left" Margin="73,71,0,0" VerticalAlignment="Top"/>
             <Label x:Name="lModel" Grid.Column="1" Content="Model:" HorizontalAlignment="Left" Margin="73,148,0,0" VerticalAlignment="Top"/>
-            <Label x:Name="lBrand" Grid.Column="1" Content="Mærke:" HorizontalAlignment="Left" Margin="73,173,0,0" VerticalAlignment="Top"/>
-            <Label x:Name="lDiagnose" Grid.Column="1" Content="Diagnose:" HorizontalAlignment="Left" Margin="73,198,0,0" VerticalAlignment="Top"/>
-            <Rectangle x:Name="rDiagnose" Grid.Column="1" HorizontalAlignment="Left" Height="133" Margin="59,224,0,0" Stroke="Black" VerticalAlignment="Top" Width="382"/>
+            <Label x:Name="lBrand" Grid.Column="1" Content="Mærke:" HorizontalAlignment="Left" Margin="74,181,0,0" VerticalAlignment="Top"/>
+            <Label x:Name="lDiagnose" Grid.Column="1" Content="Diagnose:" HorizontalAlignment="Left" Margin="60,0,0,0" VerticalAlignment="Center"/>
+            <Rectangle x:Name="rDiagnose" Grid.Column="1" HorizontalAlignment="Left" Height="133" Margin="60,238,0,0" Stroke="Black" VerticalAlignment="Top" Width="382"/>
             <Rectangle HorizontalAlignment="Left" Height="153" Margin="261,40,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
-            <Rectangle HorizontalAlignment="Left" Height="382" Margin="251,-71,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" RenderTransformOrigin="0,0.5" Grid.Column="1">
+            <Rectangle HorizontalAlignment="Left" Height="382" Margin="250,-84,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" RenderTransformOrigin="0,0.5" Grid.Column="1">
                 <Rectangle.RenderTransform>
                     <TransformGroup>
                         <ScaleTransform/>
@@ -87,15 +87,15 @@
                     </TransformGroup>
                 </Rectangle.RenderTransform>
             </Rectangle>
-            <Rectangle HorizontalAlignment="Left" Height="34" Margin="59,104,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" Grid.Column="1"/>
-            <Rectangle HorizontalAlignment="Left" Height="34" Margin="440,104,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" Grid.Column="1"/>
-            <TextBlock x:Name="Name" Grid.Column="1" FontSize="17" HorizontalAlignment="Left" Margin="167,56,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="273" Height="22"/>
-            <TextBlock x:Name="tbPhoneNumber" Grid.Column="1" FontSize="14" HorizontalAlignment="Left" Margin="182,89,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="258" Height="22"/>
-            <Label x:Name="lPrice" Grid.Column="1" Content="Pris:" HorizontalAlignment="Left" Margin="73,125,0,0" VerticalAlignment="Top"/>
-            <TextBox x:Name="tbDiagnose" Grid.Column="1" HorizontalAlignment="Left" Margin="59,224,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="381" Height="133"/>
-            <TextBox x:Name="tbBrand" Grid.Column="1" HorizontalAlignment="Left" Margin="167,177,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
-            <TextBox x:Name="tbModel" Grid.Column="1" HorizontalAlignment="Left" Margin="167,154,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
-            <TextBox x:Name="tbPrice" Grid.Column="1" HorizontalAlignment="Left" Margin="167,131,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+            <Rectangle HorizontalAlignment="Left" Height="34" Margin="59,90,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" Grid.Column="1"/>
+            <Rectangle HorizontalAlignment="Left" Height="34" Margin="440,90,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" Grid.Column="1"/>
+            <TextBlock x:Name="Name" Grid.Column="1" FontSize="17" HorizontalAlignment="Left" Margin="118,36,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="316" Height="22"/>
+            <TextBlock x:Name="tbPhoneNumber" Grid.Column="1" FontSize="14" HorizontalAlignment="Left" Margin="143,73,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="258" Height="22"/>
+            <Label x:Name="lPrice" Grid.Column="1" Content="Pris:" HorizontalAlignment="Left" Margin="74,117,0,0" VerticalAlignment="Top"/>
+            <TextBox x:Name="tbDiagnose" Grid.Column="1" HorizontalAlignment="Left" Margin="60,238,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="381" Height="133"/>
+            <TextBox x:Name="tbBrand" Grid.Column="1" HorizontalAlignment="Left" Margin="132,185,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="279"/>
+            <TextBox x:Name="tbModel" Grid.Column="1" HorizontalAlignment="Left" Margin="132,152,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="279"/>
+            <TextBox x:Name="tbPrice" Grid.Column="1" HorizontalAlignment="Left" Margin="132,121,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="279"/>
             <Rectangle HorizontalAlignment="Left" Height="20" Margin="272,205,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
             <Rectangle HorizontalAlignment="Left" Height="20" Margin="251,205,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
         </Grid>
