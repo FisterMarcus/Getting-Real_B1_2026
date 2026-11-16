@@ -39,13 +39,12 @@ namespace Getting_Real_B1_2026.Models.repo
 
         public Bicycle? Get(int bicycleID)
         {
-            Bicycle bicycle;
 
             foreach (Bicycle b in Bicycles)
             {
                 if (b.BicycleID == bicycleID)
                 {
-                    bicycle = b;
+                    return b;
                 }
             }
 
