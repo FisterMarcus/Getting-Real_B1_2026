@@ -6,11 +6,11 @@ using System.Text;
 
 namespace Getting_Real_B1_2026.Models.repo
 {
-    public class RepairResposoritroy
+    public class RepairRespositroy
     {
         private List<Repair> Repairs;
 
-        public RepairResposoritroy()
+        public RepairRespositroy()
         {
             Repairs = new List<Repair>();
             InitializeRepository();
