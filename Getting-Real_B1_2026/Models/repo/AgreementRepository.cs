@@ -23,12 +23,30 @@ namespace Getting_Real_B1_2026.Models.repo
         public Agreement Add(double agreedPrice, DateTime agreedPickupDate, string agreementNotes)
         {
             Agreement agreement = new Agreement(agreedPrice, agreedPickupDate, agreementNotes);
-            agreement.
+            Agreements.Add(agreement);
             return agreement;
         }
+        public void Remove(Agreement agreement)
+        {
+            Agreements.Remove(agreement);
+        }
+        public List<Agreement> GetAll()
+        {
+            return Agreements;
+        }
+        public Agreement? Get(int agreedPrice)
+        {
 
+            foreach (Agreement k in Agreements)
+            {
+                if (k.AgreedPrice == agreedPrice)
+                {
+                    return k;
+                }
+            }
 
+            return null;
 
-
+        }
     }
 }
