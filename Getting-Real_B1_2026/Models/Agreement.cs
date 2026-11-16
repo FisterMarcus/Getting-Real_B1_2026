@@ -27,6 +27,15 @@ namespace Getting_Real_B1_2026.Models
             get { return agreementNotes; }
         }
 
+        public Agreement( double agreedprice, DateTime agreedPickUpdate, string agreementNotes)
+        {
+            AgreedPrice = agreedprice;
+            AgreedPickupDate = agreedPickupDate;
+            AgreementNotes = agreementNotes;
+
+
+        }
+
         public override string ToString()
         {
             return $"Agreement: {AgreedPrice};{AgreedPickupDate};{AgreementNotes}";

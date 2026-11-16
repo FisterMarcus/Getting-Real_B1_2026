@@ -34,7 +34,7 @@ namespace Getting_Real_B1_2026.Models
         {
             List<Bicycle> bicycles = new List<Bicycle>();
 
-            using (StreamReader reader = new StreamReader(fileName))
+            using (StreamReader reader = new StreamReader(fileName, true))
             {
                 string line;
                 while ((line = reader.ReadLine()) != null)
@@ -100,5 +100,44 @@ namespace Getting_Real_B1_2026.Models
             }
             return customers;
         }
+        public void SaveAgreement (Agreement agreement)
+        {
+            using (StreamWriter writer = new StreamWriter(fileName, true))
+            {
+                writer.WriteLine(agreement.ToString());
+            }
+        }
+
+        public List<Agreement> LoadAgreement()
+        {
+            List<Agreement> agreements = new List<Agreement>();
+            using (StreamReader reader = new StreamReader(fileName))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    if (line == string.Empty)
+                    {
+                        continue;
+                    }
+                    string[] data = line.Split(";");
+
+                    if (data[0].Contains("Agreement"))
+                    {
+                        string[] split = data[0].Split("Agreement");
+                        double.TryParse(split[1], out double agreedPrice);
+                        DateTime agreedPickUpTime = DateTime.Parse(data[1]);
+                        string agreementNotes = data[2];
+
+                        Agreement agreement = new Agreement(agreedPrice, agreedPickUpTime, agreementNotes);
+                        agreements.Add(agreement);
+
+                    }
+                }
+            }
+            return agreements;
+        }
+
     }
+
 }
