@@ -16,6 +16,7 @@ namespace Getting_Real_B1_2026.Models
             get { return fileName; }
         }
 
+        // Vi mangler at lave en RemoveBicycle
         public Persistence(string fileName = "database.csv")
         {
             this.fileName = fileName;
@@ -24,7 +25,7 @@ namespace Getting_Real_B1_2026.Models
 
         public void SaveBicycle(Bicycle bicycle)
         {
-            using (StreamWriter writer = new StreamWriter(fileName))
+            using (StreamWriter writer = new StreamWriter(fileName, true))
             {
                 writer.WriteLine(bicycle.ToString());
             }
@@ -34,7 +35,7 @@ namespace Getting_Real_B1_2026.Models
         {
             List<Bicycle> bicycles = new List<Bicycle>();
 
-            using (StreamReader reader = new StreamReader(fileName))
+            using (StreamReader reader = new StreamReader(fileName, true))
             {
                 string line;
                 while ((line = reader.ReadLine()) != null)
