@@ -17,13 +17,15 @@ namespace Getting_Real_B1_2026.Models.repo
         private void InitializeRepository()
         {
             Persistence dataHandler = new Persistence();
-            Agreements = dataHandler.LoadAgreements();
+            //Agreements = dataHandler.LoadAgreements();
         }
 
-        public Agreement Add(double agreedPrice, DateTime agreedPickupDate, string agreementNotes)
+        public Agreement Add(Bicycle bicycle, double agreedPrice, DateTime agreedPickupDate)
         {
-            Agreement agreement = new Agreement(agreedPrice, agreedPickupDate, agreementNotes);
+            Agreement agreement = new Agreement(agreedPrice, agreedPickupDate);
             Agreements.Add(agreement);
+            //dataHandler.SaveAgreement(bicycle, agreement);
+            // Den skal laves derudover, så vi kan save en agreement på en bestemt bicycle
             return agreement;
         }
         public void Remove(Agreement agreement)

@@ -26,12 +26,31 @@ namespace Getting_Real_B1_2026.Models
             _repairRepository = repairRepository;
         }
 
-        public void RegisterBicycle(int bicycleID, string brand, string model)
+        public Bicycle RegisterBicycle(string brand, string model)
         {
-            _bicycleRepository.Add(bicycleID, brand, model);   
-            // Vi skal have gjort i repositories, at den kalder vores persistence for at gemme når vi laver add.
+
+            //Vi skal lave noget at genere et unik bicycleID
+            int bicycleID = 0;
+
+            _bicycleRepository.Add(bicycleID, brand, model);
+
+            Bicycle bicycle = new Bicycle(bicycleID, brand, model);
+
+            return bicycle;
         }
 
+        public void RegisterAgreement(double agreedPrice, Bicycle bicycle)
+        {
+            DateTime agreedPickupDate = DateTime.Now;
+            agreedPickupDate.AddDays(7);
+
+            _agreementRepository.Add(bicycle, agreedPrice, agreedPickupDate);
+        }
+
+        public void RegisterRepair(string WorkDescription, Bicycle bicycle)
+        {
+            _repairRepository.Add(WorkDescription, bicycle);
+        }
 
 
     }
