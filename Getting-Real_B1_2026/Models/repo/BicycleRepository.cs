@@ -4,11 +4,13 @@ using System.Text;
 
 namespace Getting_Real_B1_2026.Models.repo
 {
-    public class BicycleRespositroy
+    public class BicycleRespository
     {
         private List<Bicycle> Bicycles;
 
-        public BicycleRespositroy()
+        private Persistence DataHandler;
+
+        public BicycleRespository()
         {
             Bicycles = new List<Bicycle>();
             InitializeRepository();
@@ -16,20 +18,22 @@ namespace Getting_Real_B1_2026.Models.repo
 
         private void InitializeRepository()
         {
-            Persistence dataHandler = new Persistence();
-            Bicycles = dataHandler.LoadBicycles();           
+            DataHandler = new Persistence();
+            Bicycles = DataHandler.LoadBicycles();           
         }
 
         public Bicycle Add(int bicycleID, string brand, string model)
         {
             Bicycle bicycle = new Bicycle(bicycleID, brand, model);
             Bicycles.Add(bicycle);
+            DataHandler.SaveBicycle(bicycle);
             return bicycle;
         }
 
         public void Remove(Bicycle bicycle)
         {
             Bicycles.Remove(bicycle);
+            //DataHandler.RemoveBicycle(bicycle);
         }
 
         public List<Bicycle> GetAll()

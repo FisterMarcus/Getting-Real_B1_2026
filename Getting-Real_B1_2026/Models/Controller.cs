@@ -7,21 +7,32 @@ namespace Getting_Real_B1_2026.Models
 {
     public class Controller
     {
-        private readonly AgreementRepository agreementRepository;
-        private readonly BicycleRespositroy bicycleRepository;
-        private readonly CustomerRepository customerRepository;
-        private readonly RepairRespositroy repairRespository;
+        private readonly AgreementRepository _agreementRepository;
+        private readonly BicycleRespository _bicycleRepository;
+        private readonly CustomerRepository _customerRepository;
+        private readonly RepairRepository _repairRepository;
 
+        // vi har skrevet vores private fields, som _camelCase
+        // Så vi ikke behøver at bruge this. foran
         public Controller(
             AgreementRepository agreementRepository,
-            BicycleRespositroy bicycleRespositroy,
+            BicycleRespository bicycleRepository,
             CustomerRepository customerRepository,
-            RepairRespositroy repairRespositroy)
+            RepairRepository repairRepository)
         {
-            this.agreementRepository = agreementRepository;
-            this.bicycleRepository = bicycleRepository;
-            this.customerRepository = customerRepository;
-            this.repairRespository = repairRespository;
+            _agreementRepository = agreementRepository;
+            _bicycleRepository = bicycleRepository;
+            _customerRepository = customerRepository;
+            _repairRepository = repairRepository;
         }
+
+        public void RegisterBicycle(int bicycleID, string brand, string model)
+        {
+            _bicycleRepository.Add(bicycleID, brand, model);   
+            // Vi skal have gjort i repositories, at den kalder vores persistence for at gemme når vi laver add.
+        }
+
+
+
     }
 }
