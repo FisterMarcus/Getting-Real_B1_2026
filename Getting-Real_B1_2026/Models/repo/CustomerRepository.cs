@@ -20,7 +20,7 @@ namespace Getting_Real_B1_2026.Models.repo
 
         public void InitializeRepository()
         {
-            Persistence dataHandler = new Persistence();
+            Datahandler dataHandler = new Datahandler();
             Customers = dataHandler.LoadCustomers();
         }
 

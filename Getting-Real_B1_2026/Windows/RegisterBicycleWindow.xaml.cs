@@ -1,4 +1,5 @@
-﻿using Getting_Real_B1_2026.Models;
+﻿using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Models;
 using Getting_Real_B1_2026.Models.repo;
 using System;
 using System.Collections.Generic;
@@ -25,11 +26,13 @@ namespace Getting_Real_B1_2026.Windows
         private readonly CustomerRepository _customerRepository;
         private readonly RepairRepository _repairRepository;
 
+        public ICommand BackCmd { get; } = new BackCmd();
+
 
         public RegisterBicycleWindow()
         {
             InitializeComponent();
-
+            DataContext = this;
             _agreementRepository = new AgreementRepository();
             _bicycleRepository = new BicycleRespository();
             _customerRepository = new CustomerRepository();
@@ -37,15 +40,6 @@ namespace Getting_Real_B1_2026.Windows
 
             Controller = new Controller(_agreementRepository,_bicycleRepository,_customerRepository,_repairRepository);
         }
-
-        private void btnBack_Click(object sender, RoutedEventArgs e)
-        {
-            CustomerWindow window = new CustomerWindow(); //Opretter en instans af objektet
-
-            window.Show();  //Vis det nye vindue
-            this.Hide();    //Skjuler den nuværende vindue
-        }
-
 
         private void btnCreateCase_Click(object sender, RoutedEventArgs e)
         {

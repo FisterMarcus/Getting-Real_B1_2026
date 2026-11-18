@@ -10,7 +10,7 @@ namespace Getting_Real_B1_2026.Models.repo
     {
         private List<Repair> Repairs;
 
-        private Persistence DataHandler;
+        private Datahandler DataHandler;
 
         public RepairRepository()
         {
@@ -20,7 +20,7 @@ namespace Getting_Real_B1_2026.Models.repo
 
         private void InitializeRepository()
         {
-            DataHandler = new Persistence();
+            DataHandler = new Datahandler();
             //Der skal laves en load repairs metode inde i persistence-klassen
         }
 

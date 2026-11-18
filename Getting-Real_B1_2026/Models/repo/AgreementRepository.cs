@@ -16,7 +16,7 @@ namespace Getting_Real_B1_2026.Models.repo
 
         private void InitializeRepository()
         {
-            Persistence dataHandler = new Persistence();
+            Datahandler dataHandler = new Datahandler();
             //Agreements = dataHandler.LoadAgreements();
         }
 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Getting_Real_B1_2026.Commands;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -17,24 +18,16 @@ namespace Getting_Real_B1_2026.Windows
     /// </summary>
     public partial class CustomerWindow : Window
     {
+        public ICommand BackCmd { get; } = new BackCmd();
         public CustomerWindow()
         {
             InitializeComponent();
+            DataContext = this;
         }
-
-        
 
         private void Window_Closed(object sender, EventArgs e)
         {
             Application.Current.Shutdown();
-        }
-
-        private void btnTilbage_Click(object sender, RoutedEventArgs e)
-        {
-            MainWindow window = new MainWindow(); //Opretter en instans af objektet
-
-            window.Show();  //Vis det nye vindue
-            this.Hide();    //Skjuler den nuværende vindue
         }
 
         private void btnNy_Click(object sender, RoutedEventArgs e)
@@ -47,7 +40,10 @@ namespace Getting_Real_B1_2026.Windows
 
         private void btnExisting_Click(object sender, RoutedEventArgs e)
         {
+            RegisterBicycleWindow window = new RegisterBicycleWindow(); //Opretter en instans af objektet
 
+            window.Show();  //Vis det nye vindue
+            this.Hide();    //Skjuler den nuværende vindue
         }
     }
 }

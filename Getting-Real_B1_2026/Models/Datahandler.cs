@@ -8,7 +8,7 @@ using System.Windows.Navigation;
 
 namespace Getting_Real_B1_2026.Models
 {
-    public class Persistence
+    public class Datahandler
     {
         private string fileName;
         public string FileName
@@ -17,9 +17,14 @@ namespace Getting_Real_B1_2026.Models
         }
 
         // Vi mangler at lave en RemoveBicycle
-        public Persistence(string fileName = "database.csv")
+        public Datahandler(string fileName = "database.csv")
         {
             this.fileName = fileName;
+            if (!File.Exists(fileName))
+            {
+                File.Create(fileName).Dispose();                //Her opretter vi en csv.fil
+                                                                //Hvis den ikke eksistere
+            }
         }
 
 
@@ -175,7 +180,7 @@ namespace Getting_Real_B1_2026.Models
                         DateTime agreedPickUpTime = DateTime.Parse(data[1]);
                         string agreementNotes = data[2];
 
-                        Agreement agreement = new Agreement(agreedPrice, agreedPickUpTime, agreementNotes);
+                        Agreement agreement = new Agreement(agreedPrice, agreedPickUpTime);
                         agreements.Add(agreement);
 
                     }
