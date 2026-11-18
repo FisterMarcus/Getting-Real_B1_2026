@@ -73,7 +73,7 @@
             <Rectangle HorizontalAlignment="Left" Height="153" Margin="261,40,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
             <Label x:Name="lText" Grid.Column="1" Content="Søgefelt:" HorizontalAlignment="Left" Margin="113,116,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.2,0.608"/>
             <TextBox x:Name="tbDiagnose" Grid.Column="1" HorizontalAlignment="Left" Margin="45,155,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="395" Height="202" TextChanged="tbDiagnose_TextChanged"/>
-            <TextBox x:Name="tbPrice" Grid.Column="1" HorizontalAlignment="Left" Margin="182,120,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+            <TextBox x:Name="tbSearch" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"  Grid.Column="1" HorizontalAlignment="Left" Margin="182,120,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
             <Rectangle HorizontalAlignment="Left" Height="20" Margin="272,205,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
             <Rectangle HorizontalAlignment="Left" Height="20" Margin="251,205,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
             <Label x:Name="lKunde" 
@@ -88,7 +88,7 @@
          Margin="45,155,62,93"
          Background="White"
          BorderThickness="0"
-         ItemsSource="{Binding Customers}">
+         ItemsSource="{Binding FilteredCustomers}" d:ItemsSource="{d:SampleData ItemCount=5}">
 
                 <ListBox.ItemTemplate>
                     <DataTemplate>
@@ -96,8 +96,8 @@
 
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="45"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="35"/>
+                                <ColumnDefinition Width="250"/>
+                                <ColumnDefinition Width="45"/>
                             </Grid.ColumnDefinitions>
 
                             <!-- Person icon -->
@@ -108,13 +108,15 @@
 
                             <!-- Customer information -->
                             <StackPanel Grid.Column="1"
-                            VerticalAlignment="Center">
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left">
+                            
 
                                 <TextBlock Text="{Binding Name}"
-                               FontSize="14"/>
+                                FontSize="14"/>
 
-                                <TextBlock Text="{Binding Phone}"
-                               FontSize="10"/>
+                                <TextBlock Text="{Binding PhoneNumber}"
+                                FontSize="10"/>
 
                             </StackPanel>
 
