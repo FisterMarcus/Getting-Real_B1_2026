@@ -8,7 +8,7 @@ namespace Getting_Real_B1_2026.Models.repo
     {
         private List<Bicycle> Bicycles;
 
-        private Persistence DataHandler;
+        private Datahandler DataHandler;
 
         public BicycleRespository()
         {
@@ -18,7 +18,7 @@ namespace Getting_Real_B1_2026.Models.repo
 
         private void InitializeRepository()
         {
-            DataHandler = new Persistence();
+            DataHandler = new Datahandler();
             Bicycles = DataHandler.LoadBicycles();           
         }
 

@@ -1,4 +1,5 @@
-﻿using Getting_Real_B1_2026.Windows;
+﻿using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Windows;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,17 +18,11 @@ namespace Getting_Real_B1_2026
     /// </summary>
     public partial class MainWindow : Window
     {
+        public ICommand RegisterBicycleCmd { get; } = new RegisterBicycleCmd();         
         public MainWindow()
         {
             InitializeComponent();
-        }
-
-        private void btnRegistrerCykel_Click(object sender, RoutedEventArgs e)
-        {
-            CustomerWindow window = new CustomerWindow(); //Opretter en instans af objektet
-
-            window.Show();  //Vis det nye vindue
-            this.Hide();    //Skjuler den nuværende vindue
+            DataContext = this;
         }
 
         private void Window_Closed(object sender, EventArgs e)

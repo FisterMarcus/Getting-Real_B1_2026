@@ -49,6 +49,8 @@
                     Click="btnNy_Click" IsEnabled="False"/>
         
             <Button x:Name="btnTilbage" 
+                    Command="{Binding BackCmd}"
+                    CommandParameter="{Binding}"
                     Content="Tilbage" 
                     Style="{StaticResource RoundedButton}" 
                     HorizontalAlignment="Center"
@@ -57,7 +59,7 @@
                     FontWeight="Bold" FontSize="23" 
                     FontFamily="Calibri" BorderBrush="Black" 
                     Grid.Column="0" Margin="19"
-                    Click="btnTilbage_Click"/>
+                    />
 
 
             <Image x:Name="imVekto"
