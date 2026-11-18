@@ -18,24 +18,27 @@ namespace Getting_Real_B1_2026.Commands
 
         public void Execute(object? parameter)
         {
-
-            if(parameter is RegisterBicycleWindow vm)
+            if (parameter is not Window currentWindow)
             {
-                
-                CustomerWindow window = new CustomerWindow(); //Opretter en instans af objektet
-                window.Show(); //Vis det nye vindue
-                vm.Hide(); //Skjuler den nuværende vindue
-
-            }
-            if (parameter is CustomerWindow vm2)
-            {
-
-                MainWindow window = new MainWindow(); //Opretter en instans af objektet
-                window.Show(); //Vis det nye vindue
-                vm2.Hide(); //Skjuler den nuværende vindue
-
+                return;
             }
 
+            // Vælger det vindue, der skal åbnes, ud fra det aktuelle vindue.
+            // Hvis vinduestypen ikke er understøttet, returnerer switchen null.
+            Window? newWindow = currentWindow switch
+            {
+                RegisterBicycleWindow => new CustomerWindow(),
+                CustomerWindow => new MainWindow(),
+                _ => null
+            };
+
+            if (newWindow is null)
+            {
+                return;
+            }
+
+            newWindow.Show();
+            currentWindow.Hide();
         }
 
     }

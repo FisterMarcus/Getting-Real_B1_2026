@@ -24,7 +24,7 @@ namespace Getting_Real_B1_2026.Models
 
         public override string ToString()
         {
-            return $"Customer: {CustomerID} - {Name} - {PhoneNumber} - {Email}";
+            return $"Customer: {CustomerID};{Name};{PhoneNumber};{Email}";
         }
 
 

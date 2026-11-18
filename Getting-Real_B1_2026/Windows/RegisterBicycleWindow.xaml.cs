@@ -25,20 +25,24 @@ namespace Getting_Real_B1_2026.Windows
         private readonly BicycleRespository _bicycleRepository;
         private readonly CustomerRepository _customerRepository;
         private readonly RepairRepository _repairRepository;
+        private readonly Customer _selectedCustomer;
 
         public ICommand BackCmd { get; } = new BackCmd();
 
-
-        public RegisterBicycleWindow()
+        public RegisterBicycleWindow(Customer selectedCustomer)
         {
             InitializeComponent();
             DataContext = this;
+            _selectedCustomer = selectedCustomer;
             _agreementRepository = new AgreementRepository();
             _bicycleRepository = new BicycleRespository();
             _customerRepository = new CustomerRepository();
             _repairRepository = new RepairRepository();
 
             Controller = new Controller(_agreementRepository,_bicycleRepository,_customerRepository,_repairRepository);
+
+            tbName.Text = selectedCustomer.Name;
+            tbPhoneNumber.Text = selectedCustomer.PhoneNumber;
         }
 
         private void btnCreateCase_Click(object sender, RoutedEventArgs e)
@@ -53,9 +57,9 @@ namespace Getting_Real_B1_2026.Windows
                 return;
             }
 
-            Bicycle bicycle = Controller.RegisterBicycle(brand, model);
-            Controller.RegisterRepair(workDescription,bicycle);
-            Controller.RegisterAgreement(price, bicycle);
+            Bicycle bicycle = Controller.RegisterBicycle(brand, model, _selectedCustomer);
+            Controller.RegisterRepair(workDescription,bicycle); //Regner med at vi kan save repair ud fra bicycle id
+            Controller.RegisterAgreement(price, bicycle);       //samme her
 
             //Mangler at  den åbner til et nyt vindue efter man har oprettet sagen
         }

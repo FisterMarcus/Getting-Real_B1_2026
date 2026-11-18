@@ -26,13 +26,13 @@ namespace Getting_Real_B1_2026.Models
             _repairRepository = repairRepository;
         }
 
-        public Bicycle RegisterBicycle(string brand, string model)
+        public Bicycle RegisterBicycle(string brand, string model, Customer customer)
         {
 
             //Vi skal lave noget at genere et unik bicycleID
             int bicycleID = 0;
 
-            _bicycleRepository.Add(bicycleID, brand, model);
+            _bicycleRepository.Add(bicycleID, brand, model, customer);
 
             Bicycle bicycle = new Bicycle(bicycleID, brand, model);
 
