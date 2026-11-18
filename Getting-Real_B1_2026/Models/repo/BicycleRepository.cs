@@ -22,11 +22,11 @@ namespace Getting_Real_B1_2026.Models.repo
             Bicycles = DataHandler.LoadBicycles();           
         }
 
-        public Bicycle Add(int bicycleID, string brand, string model)
+        public Bicycle Add(int bicycleID, string brand, string model, Customer customer)
         {
             Bicycle bicycle = new Bicycle(bicycleID, brand, model);
             Bicycles.Add(bicycle);
-            DataHandler.SaveBicycle(bicycle);
+            DataHandler.SaveBicycle(bicycle, customer);
             return bicycle;
         }
 

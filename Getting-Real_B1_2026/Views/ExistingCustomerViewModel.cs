@@ -31,22 +31,30 @@ namespace Getting_Real_B1_2026.Views
 
         public ExistingCustomerViewModel()
         {
-            var repository = new CustomerRepository();
+            CustomerRepository repository = new CustomerRepository();
             Customers = new ObservableCollection<Customer>(repository.GetAll());
             FilteredCustomers = CollectionViewSource.GetDefaultView(Customers);
             FilteredCustomers.Filter = FilterCustomer;
         }
 
-        private bool FilterCustomer(object item)
+        // CollectionView kalder metoden for hver kunde. En tom søgning viser alle kunder;
+        // ellers vises kun kunder, hvor navn eller telefonnummer indeholder vores search result.
+        private bool FilterCustomer(object item) // Den skal modtage object pga. .Filter forventer et object.
         {
             if (item is not Customer customer)
+            {
                 return false;
+            }
 
             if (string.IsNullOrWhiteSpace(SearchText))
+            {
                 return true;
+            }
 
-            return customer.Name?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true
-                || customer.PhoneNumber?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true;
+            bool nameMatches = customer.Name?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true;
+            bool phoneNumberMatches = customer.PhoneNumber?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true;
+
+            return nameMatches || phoneNumberMatches; //Hvis enten Name eller PhoneNumber matcher så retuner vi true til filteret
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;

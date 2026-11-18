@@ -10,7 +10,7 @@ namespace Getting_Real_B1_2026.Models
 {
     public class Datahandler
     {
-        private string fileName;
+        private readonly string fileName;
         public string FileName
         {
             get { return fileName; }
@@ -19,23 +19,48 @@ namespace Getting_Real_B1_2026.Models
         // Vi mangler at lave en RemoveBicycle
         public Datahandler(string fileName = "database.csv")
         {
-            this.fileName = fileName;
-            if (!File.Exists(fileName))
+            string databaseDirectory = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "Database"));
+            Directory.CreateDirectory(databaseDirectory);
+
+            this.fileName = Path.Combine(databaseDirectory, fileName);
+
+            if (!File.Exists(this.fileName))
             {
-                File.Create(fileName).Dispose();                //Her opretter vi en csv.fil
-                                                                //Hvis den ikke eksistere
+                File.Create(this.fileName).Dispose();
             }
         }
 
-
-        public void SaveBicycle(Bicycle bicycle)
+        //Ikke testet endnu
+        public void SaveBicycle(Bicycle bicycle, Customer customer)
         {
-            using (StreamWriter writer = new StreamWriter(fileName, true))
+            List<string> lines = new List<string>();
+            bool customerFound = false;
+
+            using (StreamReader reader = new StreamReader(fileName))
             {
-                writer.WriteLine(bicycle.ToString());
+                string? line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    lines.Add(line);
+
+                    if (!customerFound && line.StartsWith($"Customer: {customer.CustomerID};", StringComparison.Ordinal))
+                    {
+                        lines.Add(bicycle.ToString()); //Vi tilføjer linjen lige efter customer
+                        customerFound = true;
+                    }
+                }
             }
+
+            if (!customerFound)
+            {
+                throw new InvalidOperationException($"Customer {customer.CustomerID} was not found in the database file.");
+            }
+
+            File.WriteAllLines(fileName, lines); //Tilføjer alle linjer igen med vores linje indsat
+                                                 //lige under den customer vi ville have.
         }
 
+        //Ikke testet endnu, men tænker det virker da LoadCustomers virker
         public List<Bicycle> LoadBicycles()
         {
             List<Bicycle> bicycles = new List<Bicycle>();
@@ -77,6 +102,8 @@ namespace Getting_Real_B1_2026.Models
                 writer.WriteLine(customer.ToString());
             }
         }
+
+        //Ser ud til at virke.
         public List<Customer> LoadCustomers()
         {
             List<Customer> customers = new List<Customer>();
@@ -106,38 +133,31 @@ namespace Getting_Real_B1_2026.Models
             }
             return customers;
         }
+
+        //Ikke testet
         public bool RemoveCustomer(int customerID)
         {
             List<string> remainingLines = new List<string>(); // Opretter en liste over de linjer, der skal beholdes.
                                                               // removed bruges til at kontrollere, om kunden bliver fundet.
-
             bool removed = false; // Starter som false, da kunden endnu ikke er fundet.
                                   // Ændres til true, hvis vi finder en kunde med det ønskede ID.
-
             using (StreamReader reader = new StreamReader(fileName))
             {
                 string? line; // Åbner filen og læser én linje ad gangen,
                               // indtil der ikke er flere linjer tilbage.
-
                 while ((line = reader.ReadLine()) != null) // While loopet kører så længe der er linjer at læse
-
                 {
                     if (line.StartsWith("Customer: ")) // Kontrollerer om linjen indeholder en kunde.
                     {
                         string[] data = line.Split(";");
                         string id = data[0].Replace("Customer: ", ""); // Opdeler linjen og fjerner "Customer: "
                                                                        // så vi kun har kundens ID tilbage.
-
                         if (int.TryParse(id, out int idNumber) && idNumber == customerID)// Kontrollerer om ID'et matcher kunden, der skal slettes.
-                                                                                         // Hvis det matcher, springes linjen over,
-                                                                                         // så kunden ikke bliver gemt igen.
-                        {
-                            removed = true;
+                        {                                                                // Hvis det matcher, springes linjen over,
+                            removed = true;                                              // så kunden ikke bliver gemt igen.
                             continue;
                         }
-
                     }
-
                     remainingLines.Add(line); // Gemmer alle andre linjer, inklusive
                                               // øvrige kunder, cykler og aftaler.
                 }
@@ -151,6 +171,9 @@ namespace Getting_Real_B1_2026.Models
                              // hvis kunden er blevet fundet.
                              // Returnerer om kunden blev slettet.
         }
+
+        //Mangler at gøre ligesom ved SaveBicycle, men vi skal tilføje et step, hvor det så skal være under repair.
+        //HVilket vil sige vi mangler en save repair ogs.
         public void SaveAgreement(Agreement agreement)
         {
             using (StreamWriter writer = new StreamWriter(fileName, true))

@@ -19,6 +19,7 @@
 
             <Button x:Name="btnCreateCase" 
                     Content="Vælg kunde" 
+                    Click="btnSelectCustomer_Click"
                     Style="{StaticResource RoundedButton}" 
                     HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
@@ -84,7 +85,8 @@
        FontSize="30"
        Grid.Column="1" Margin="124,44,0,0"/>
 
-            <ListBox Grid.Column="1"
+            <ListBox x:Name="lbCustomers"
+         Grid.Column="1"
          Margin="45,155,62,93"
          Background="White"
          BorderThickness="0"

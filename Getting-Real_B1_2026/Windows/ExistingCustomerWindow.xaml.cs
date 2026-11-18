@@ -1,4 +1,5 @@
-﻿using Getting_Real_B1_2026.Views;
+﻿using Getting_Real_B1_2026.Models;
+using Getting_Real_B1_2026.Views;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -34,6 +35,19 @@ namespace Getting_Real_B1_2026.Windows
         {
             CustomerWindow window = new CustomerWindow();
 
+            window.Show();
+            this.Hide();
+        }
+
+        private void btnSelectCustomer_Click(object sender, RoutedEventArgs e)
+        {
+            if (lbCustomers.SelectedItem is not Customer selectedCustomer)
+            {
+                MessageBox.Show("Vælg en kunde først.");
+                return;
+            }
+
+            RegisterBicycleWindow window = new RegisterBicycleWindow(selectedCustomer);
             window.Show();
             this.Hide();
         }

@@ -91,7 +91,7 @@
             </Rectangle>
             <Rectangle HorizontalAlignment="Left" Height="34" Margin="59,90,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" Grid.Column="1"/>
             <Rectangle HorizontalAlignment="Left" Height="34" Margin="440,90,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" Grid.Column="1"/>
-            <TextBlock x:Name="Name" Grid.Column="1" FontSize="17" HorizontalAlignment="Left" Margin="118,36,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="316" Height="22"/>
+            <TextBlock x:Name="tbName" Grid.Column="1" FontSize="17" HorizontalAlignment="Left" Margin="118,36,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="316" Height="22"/>
             <TextBlock x:Name="tbPhoneNumber" Grid.Column="1" FontSize="14" HorizontalAlignment="Left" Margin="143,73,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="258" Height="22"/>
             <Label x:Name="lPrice" Grid.Column="1" Content="Pris:" HorizontalAlignment="Left" Margin="74,117,0,0" VerticalAlignment="Top"/>
             <TextBox x:Name="tbDiagnose" Grid.Column="1" HorizontalAlignment="Left" Margin="60,238,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="381" Height="133"/>
