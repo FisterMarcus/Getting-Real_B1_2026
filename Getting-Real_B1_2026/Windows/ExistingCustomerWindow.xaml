@@ -104,7 +104,7 @@
 
                             <!-- Person icon -->
                             <TextBlock Grid.Column="0"
-                           Text="♙"
+                           Text="👤"
                            FontSize="30"
                            VerticalAlignment="Center"/>
 

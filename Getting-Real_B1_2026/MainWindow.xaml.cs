@@ -1,4 +1,4 @@
-﻿using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Commands;
 using Getting_Real_B1_2026.Windows;
 using System.Text;
 using System.Windows;
@@ -23,6 +23,11 @@ namespace Getting_Real_B1_2026
         {
             InitializeComponent();
             DataContext = this;
+        }
+
+        private void OpenCustomerOverview(object sender, RoutedEventArgs e)
+        {
+            new CustomerOverviewWindow { Owner = this }.ShowDialog();
         }
 
         private void Window_Closed(object sender, EventArgs e)
