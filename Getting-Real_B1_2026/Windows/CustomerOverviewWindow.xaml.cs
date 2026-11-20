@@ -1,10 +1,15 @@
-﻿using System.Windows;
+﻿using Getting_Real_B1_2026.Commands;
+using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace Getting_Real_B1_2026.Windows
 {
     public partial class CustomerOverviewWindow : Window
     {
+
+        public ICommand OverviewBackCmd { get; } = new BackCmd();
+
         private sealed record OverviewCustomer(string Name, string PhoneNumber, string[] Bicycles);
 
         private readonly OverviewCustomer[] customers =

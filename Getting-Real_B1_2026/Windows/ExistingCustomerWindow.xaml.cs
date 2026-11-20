@@ -1,4 +1,5 @@
-﻿using Getting_Real_B1_2026.Models;
+﻿using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Models;
 using Getting_Real_B1_2026.Views;
 using System;
 using System.Collections.Generic;
@@ -31,14 +32,6 @@ namespace Getting_Real_B1_2026.Windows
             Application.Current.Shutdown();
         }
 
-        private void btnBack_Click(object sender, RoutedEventArgs e)
-        {
-            CustomerWindow window = new CustomerWindow();
-
-            window.Show();
-            this.Hide();
-        }
-
         private void btnSelectCustomer_Click(object sender, RoutedEventArgs e)
         {
             if (lbCustomers.SelectedItem is not Customer selectedCustomer)
@@ -51,6 +44,9 @@ namespace Getting_Real_B1_2026.Windows
             window.Show();
             this.Hide();
         }
+
+        public ICommand BackCmd { get; } = new BackCmd();
+
 
         private void tbDiagnose_TextChanged(object sender, TextChangedEventArgs e)
         {

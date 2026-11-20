@@ -35,12 +35,5 @@ namespace Getting_Real_B1_2026.Windows
             //Ikke sikkert vi laver den her,
         }
 
-        private void btnExisting_Click(object sender, RoutedEventArgs e)
-        {
-            ExistingCustomerWindow window = new ExistingCustomerWindow(); //Opretter en instans af objektet
-
-            window.Show();  //Vis det nye vindue
-            this.Hide();    //Skjuler den nuværende vindue
-        }
     }
 }

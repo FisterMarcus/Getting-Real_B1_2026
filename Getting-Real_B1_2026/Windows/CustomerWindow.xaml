@@ -34,7 +34,7 @@
                     FontWeight="Bold" FontSize="30" 
                     FontFamily="Calibri" BorderBrush="Black" 
                     Grid.Column="1" Margin="120"
-                    Click="btnExisting_Click"/>
+                    />
 
 
             <Button x:Name="btnNy" 
