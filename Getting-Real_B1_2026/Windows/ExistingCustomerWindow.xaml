@@ -31,13 +31,15 @@
             <Button x:Name="btnBack" 
                     Content="Tilbage" 
                     Style="{StaticResource RoundedButton}" 
+                    Command="{Binding BackCmd}"
+                    CommandParameter="{Binding}"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Bottom"
                     Width="100" Height="30"
                     FontWeight="Bold" FontSize="15" 
                     FontFamily="Calibri" BorderBrush="Black" 
                     Grid.Column="1" Margin="92,0,0,40"
-                    Click="btnBack_Click"/>
+                    />
 
             <Image x:Name="imVekto"
                    HorizontalAlignment="Center"
