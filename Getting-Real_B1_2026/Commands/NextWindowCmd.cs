@@ -1,4 +1,4 @@
-﻿using Getting_Real_B1_2026.Windows;
+using Getting_Real_B1_2026.Windows;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -9,7 +9,6 @@ namespace Getting_Real_B1_2026.Commands
 {
     class NextWindowCmd : ICommand
     {
-        
         public event EventHandler? CanExecuteChanged;
 
         public bool CanExecute(object? parameter)
@@ -29,7 +28,8 @@ namespace Getting_Real_B1_2026.Commands
             Window? newWindow = currentWindow switch
             {
                 MainWindow => new CustomerOverviewWindow(),
-                CustomerOverviewWindow => new BicycleInfoWindow(),
+                CustomerOverviewWindow overview when overview.Cards.SelectedItem is Models.Customer customer  //Tjekker om man har skrevet noget, før den går videre
+                    => new BicycleInfoWindow(customer),
                 CustomerWindow => new ExistingCustomerWindow(),     //Man kommer ind i custommerWindow via RegisterBicycleCmd-filen
                 BicycleInfoWindow => new MainWindow(),
                 _ => null
@@ -42,7 +42,7 @@ namespace Getting_Real_B1_2026.Commands
             }
 
             newWindow.Show();
-            currentWindow.Hide();
+            currentWindow.Close();
         }
 
     }

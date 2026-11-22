@@ -1,4 +1,4 @@
-﻿using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Commands;
 using Getting_Real_B1_2026.Models;
 using Getting_Real_B1_2026.Models.repo;
 using System;
@@ -62,11 +62,6 @@ namespace Getting_Real_B1_2026.Windows
             Controller.RegisterAgreement(price, bicycle);       //samme her
 
             //Mangler at  den åbner til et nyt vindue efter man har oprettet sagen
-        }
-
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            Application.Current.Shutdown();
         }
     }
 }

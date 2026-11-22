@@ -6,7 +6,7 @@
         mc:Ignorable="d"
         Title="BicycleInfoWindow" Width="614" Height="478"
         Background="White" FontFamily="Arial"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterOwner">
     <Viewbox Stretch="Uniform">
         <Grid Width="596" Height="418">
             <Image Source="/Images/VektoLogo.png"
@@ -27,6 +27,7 @@
                     <Grid.RowDefinitions>
                         <RowDefinition Height="25"/>
                         <RowDefinition Height="21"/>
+                        <RowDefinition Height="27"/>
                         <RowDefinition Height="26"/>
                         <RowDefinition Height="27"/>
                         <RowDefinition Height="29"/>
@@ -61,21 +62,38 @@
                     <TextBlock x:Name="tbPhoneNumber" Grid.Row="1" Grid.Column="1"
                                FontSize="10" VerticalAlignment="Center" d:Text="+45 97636746"/>
 
-                    <Label Grid.Row="2" Content="Brand:" Target="{Binding ElementName=tbBrand}"/>
-                    <TextBox x:Name="tbBrand" Grid.Row="2" Grid.Column="1"/>
-                    <Label Grid.Row="3" Content="Model" Target="{Binding ElementName=tbModel}"/>
-                    <TextBox x:Name="tbModel" Grid.Row="3" Grid.Column="1"/>
-                    <Label Grid.Row="4" Content="Price" Target="{Binding ElementName=tbPrice}"/>
-                    <TextBox x:Name="tbPrice" Grid.Row="4" Grid.Column="1"/>
-                    <Label Grid.Row="5" Content="Pickup-date:" Target="{Binding ElementName=tbPickupDate}"/>
-                    <TextBox x:Name="tbPickupDate" Grid.Row="5" Grid.Column="1"/>
-                    <Label Grid.Row="6" Content="Status" Target="{Binding ElementName=cbStatus}"/>
-                    <ComboBox x:Name="cbStatus" Grid.Row="6" Grid.Column="1"
+                    <Label Grid.Row="2" Content="Cykel:" Target="{Binding ElementName=cbBicycles}"/>
+                    <ComboBox x:Name="cbBicycles" Grid.Row="2" Grid.Column="1"
+                              Width="167" Height="22" HorizontalAlignment="Left"
+                              VerticalAlignment="Center" SelectionChanged="BicycleSelectionChanged">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock>
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0} {1}">
+                                            <Binding Path="Brand"/>
+                                            <Binding Path="Model"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Label Grid.Row="3" Content="Brand:" Target="{Binding ElementName=tbBrand}"/>
+                    <TextBox x:Name="tbBrand" Grid.Row="3" Grid.Column="1"/>
+                    <Label Grid.Row="4" Content="Model" Target="{Binding ElementName=tbModel}"/>
+                    <TextBox x:Name="tbModel" Grid.Row="4" Grid.Column="1"/>
+                    <Label Grid.Row="5" Content="Price" Target="{Binding ElementName=tbPrice}"/>
+                    <TextBox x:Name="tbPrice" Grid.Row="5" Grid.Column="1"/>
+                    <Label Grid.Row="6" Content="Pickup-date:" Target="{Binding ElementName=tbPickupDate}"/>
+                    <TextBox x:Name="tbPickupDate" Grid.Row="6" Grid.Column="1"/>
+                    <Label Grid.Row="7" Content="Status" Target="{Binding ElementName=cbStatus}"/>
+                    <ComboBox x:Name="cbStatus" Grid.Row="7" Grid.Column="1"
                               Width="167" Height="22" HorizontalAlignment="Left"
                               VerticalAlignment="Center" FontSize="10"
                               d:ItemsSource="{d:SampleData ItemCount=3}" d:SelectedIndex="0"/>
-                    <Label Grid.Row="7" Content="Diagnose:" Target="{Binding ElementName=tbDiagnose}"/>
-                    <TextBox x:Name="tbDiagnose" Grid.Row="8" Grid.ColumnSpan="2"
+                    <Label Grid.Row="8" Content="Diagnose:" Target="{Binding ElementName=tbDiagnose}"/>
+                    <TextBox x:Name="tbDiagnose" Grid.Row="9" Grid.ColumnSpan="2"
                              Width="Auto" Height="Auto" HorizontalAlignment="Stretch"
                              VerticalAlignment="Stretch" VerticalContentAlignment="Top"
                              AcceptsReturn="True" TextWrapping="Wrap"

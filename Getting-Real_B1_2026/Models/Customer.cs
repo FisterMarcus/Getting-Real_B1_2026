@@ -11,6 +11,7 @@ namespace Getting_Real_B1_2026.Models
 
         public string PhoneNumber { get; set; }
         public string Email { get; set; }
+        public List<Bicycle> Bicycles { get; } = new List<Bicycle>();
 
 
         public Customer(int customerID, string name, string phoneNumber, string email)

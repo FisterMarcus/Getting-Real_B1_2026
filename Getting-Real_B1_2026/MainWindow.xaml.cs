@@ -28,12 +28,8 @@ namespace Getting_Real_B1_2026
 
         private void OpenCustomerOverview(object sender, RoutedEventArgs e)
         {
-            new CustomerOverviewWindow { Owner = this }.ShowDialog();
-        }
-
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            Application.Current.Shutdown();
+            new CustomerOverviewWindow().Show();
+            Close();
         }
     }
 }

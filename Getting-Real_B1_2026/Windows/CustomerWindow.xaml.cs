@@ -1,4 +1,4 @@
-﻿using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Commands;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -24,11 +24,6 @@ namespace Getting_Real_B1_2026.Windows
         {
             InitializeComponent();
             DataContext = this;
-        }
-
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            Application.Current.Shutdown();
         }
 
         private void btnNy_Click(object sender, RoutedEventArgs e)
