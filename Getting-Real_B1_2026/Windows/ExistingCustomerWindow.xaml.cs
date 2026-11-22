@@ -20,6 +20,8 @@ namespace Getting_Real_B1_2026.Windows
     /// </summary>
     public partial class ExistingCustomerWindow : Window
     {
+        public ICommand NextWindowCmd { get; } = new NextWindowCmd();
+        public ICommand BackCmd { get; } = new BackCmd();
         private string SearchText { get; set; } 
         public ExistingCustomerWindow()
         {
@@ -45,7 +47,6 @@ namespace Getting_Real_B1_2026.Windows
             this.Hide();
         }
 
-        public ICommand BackCmd { get; } = new BackCmd();
 
 
         private void tbDiagnose_TextChanged(object sender, TextChangedEventArgs e)

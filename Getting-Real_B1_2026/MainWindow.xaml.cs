@@ -18,7 +18,8 @@ namespace Getting_Real_B1_2026
     /// </summary>
     public partial class MainWindow : Window
     {
-        public ICommand RegisterBicycleCmd { get; } = new RegisterBicycleCmd();         
+        public ICommand RegisterBicycleCmd { get; } = new RegisterBicycleCmd();
+        public ICommand NextWindowCmd { get; } = new NextWindowCmd();
         public MainWindow()
         {
             InitializeComponent();

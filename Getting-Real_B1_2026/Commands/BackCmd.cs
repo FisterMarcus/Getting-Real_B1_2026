@@ -30,8 +30,10 @@ namespace Getting_Real_B1_2026.Commands
                 RegisterBicycleWindow => new CustomerWindow(),
                 CustomerWindow => new MainWindow(),
                 CustomerOverviewWindow => new MainWindow(),
-                ExistingCustomerWindow => new CustomerWindow(),_
-                => null
+                ExistingCustomerWindow => new CustomerWindow(),
+                BicycleInfoWindow => new CustomerOverviewWindow(),
+                _=> null
+
             };
 
             if (newWindow is null)

@@ -26,6 +26,8 @@
                    Grid.Column="1" Margin="25"/>
 
             <Button x:Name="btnExisting" 
+                    Command="{Binding NextWindowCmd}"
+                    CommandParameter="{Binding}"
                     Content="Eksisterende" 
                     Style="{StaticResource RoundedButton}" 
                     HorizontalAlignment="Center" 
