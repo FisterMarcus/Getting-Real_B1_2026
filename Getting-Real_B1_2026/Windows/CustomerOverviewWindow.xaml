@@ -1,4 +1,4 @@
-﻿<Window x:Class="Getting_Real_B1_2026.Windows.CustomerOverviewWindow"
+<Window x:Class="Getting_Real_B1_2026.Windows.CustomerOverviewWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,7 +8,8 @@
         WindowStartupLocation="CenterOwner" Background="White" FontFamily="Arial">
     <Window.Resources>
         <DataTemplate x:Key="CustomerCard">
-            <Canvas Width="280" Height="132" Background="Transparent">
+            <Grid Width="280" MinHeight="132" Background="Transparent">
+                <Canvas>
 
                 <Path Stroke="Black"
                       StrokeThickness="0.8"
@@ -30,8 +31,9 @@
                       StrokeThickness="1.6"
                       Data="M 15,35 V 105 M 15,56 H 32 M 15,91 H 32"/>
 
-                <ItemsControl Canvas.Left="35"
-                              Canvas.Top="40"
+                </Canvas>
+
+                <ItemsControl Margin="35,40,0,10"
                               ItemsSource="{Binding Bicycles}"
                               d:ItemsSource="{d:SampleData ItemCount=2}">
                     <ItemsControl.ItemTemplate>
@@ -45,13 +47,19 @@
                                 <TextBlock Canvas.Left="60"
                                            Canvas.Top="10"
                                            FontSize="10"
-                                           Text="{Binding}"
-                                           d:Text="Cykel1 info"/>
+                                           d:Text="Trek FX 2">
+                                    <TextBlock.Text>
+                                        <MultiBinding StringFormat="{}{0} {1}">
+                                            <Binding Path="Brand"/>
+                                            <Binding Path="Model"/>
+                                        </MultiBinding>
+                                    </TextBlock.Text>
+                                </TextBlock>
                             </Canvas>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
-            </Canvas>
+            </Grid>
         </DataTemplate>
     </Window.Resources>
 
@@ -85,7 +93,7 @@
 
                     <TextBlock Margin="5,0"
                                VerticalAlignment="Center"
-                               Text="tbTekstfelt"
+                               Text="Søg på kunde"
                                FontSize="14"
                                IsHitTestVisible="False">
                         <TextBlock.Style>
@@ -175,17 +183,23 @@
                     </ListBox>
                 </Border>
 
-                <Button Canvas.Left="364"
+                <Button Canvas.Left="272"
                         Canvas.Top="426"
                         Width="119"
                         Height="24"
-                        FontSize="18"
-                        FontWeight="Bold"
                         Content="Tilbage"
                         Command="{Binding BackCmd}"
                         CommandParameter="{Binding}"
-                        Click="BackClicked"
-                        IsCancel="True"/>
+                        Style="{StaticResource RoundedButton}"
+                        />
+
+                <Button x:Name="btnOpenBicycleInfo"
+                        Canvas.Left="408" Canvas.Top="426"
+                        Width="166" Height="24"
+                        Content="Vis cykelinfo"
+                        Style="{StaticResource RoundedButton}"
+                        Padding="4,0" FontSize="16" FontWeight="Bold"
+                        Click="OpenBicycleInfoClicked"/>
             </Canvas>
         </Border>
     </Viewbox>

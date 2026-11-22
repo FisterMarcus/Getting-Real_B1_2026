@@ -1,4 +1,4 @@
-﻿using Getting_Real_B1_2026.Windows;
+using Getting_Real_B1_2026.Windows;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -42,7 +42,7 @@ namespace Getting_Real_B1_2026.Commands
             }
 
             newWindow.Show();
-            currentWindow.Hide();
+            currentWindow.Close();
         }
 
     }

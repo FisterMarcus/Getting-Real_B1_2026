@@ -107,6 +107,7 @@ namespace Getting_Real_B1_2026.Models
         public List<Customer> LoadCustomers()
         {
             List<Customer> customers = new List<Customer>();
+            Customer? currentCustomer = null;
             using (StreamReader reader = new StreamReader(fileName))
             {
                 string line;
@@ -128,6 +129,13 @@ namespace Getting_Real_B1_2026.Models
 
                         Customer customer = new Customer(customerID, name, phoneNumber, email);
                         customers.Add(customer);
+                        currentCustomer = customer;
+                    }
+                    else if (data[0].StartsWith("Bicycle: ", StringComparison.Ordinal) && currentCustomer != null)
+                    {
+                        // Cykler tilhører den senest indlæste kunde i CSV-filen.
+                        int.TryParse(data[0].Substring("Bicycle: ".Length), out int bicycleID);
+                        currentCustomer.Bicycles.Add(new Bicycle(bicycleID, data[1], data[2]));
                     }
                 }
             }

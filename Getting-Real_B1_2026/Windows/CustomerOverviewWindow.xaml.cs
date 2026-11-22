@@ -1,5 +1,7 @@
-﻿using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Commands;
 using System.Windows;
+using Getting_Real_B1_2026.Models;
+using Getting_Real_B1_2026.Views;
 using System.Windows.Controls;
 using System.Windows.Input;
 
@@ -8,30 +10,33 @@ namespace Getting_Real_B1_2026.Windows
     public partial class CustomerOverviewWindow : Window
     {
 
-        public ICommand OverviewBackCmd { get; } = new BackCmd();
+        public ICommand BackCmd { get; } = new BackCmd();
 
-        private sealed record OverviewCustomer(string Name, string PhoneNumber, string[] Bicycles);
-
-        private readonly OverviewCustomer[] customers =
-        [
-            new("Egon Einer", "+45 97636746", ["Cykel1 info", "Cykel1 info"]),
-            new("Egon Einer", "+45 97636746", ["Cykel1 info", "Cykel1 info"])
-        ];
+        private readonly ExistingCustomerViewModel viewModel = new ExistingCustomerViewModel();
 
         public CustomerOverviewWindow()
         {
             InitializeComponent();
-            Cards.ItemsSource = customers;
+            Cards.ItemsSource = viewModel.FilteredCustomers;
+            DataContext = this;
         }
 
         private void SearchChanged(object sender, TextChangedEventArgs e)
         {
-            string query = SearchBox.Text.Trim();
-            Cards.ItemsSource = customers.Where(customer =>
-                customer.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                customer.PhoneNumber.Contains(query, StringComparison.OrdinalIgnoreCase));
+            viewModel.SearchText = SearchBox.Text.Trim();
         }
 
-        private void BackClicked(object sender, RoutedEventArgs e) => Close();
+        private void OpenBicycleInfoClicked(object sender, RoutedEventArgs e)
+        {
+            if (Cards.SelectedItem is not Customer customer)
+            {
+                MessageBox.Show(this, "Vælg en kunde først.", "Vælg kunde",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            new BicycleInfoWindow(customer).Show();
+            Close();
+        }
     }
 }

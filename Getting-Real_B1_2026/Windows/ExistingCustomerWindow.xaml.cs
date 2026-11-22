@@ -1,4 +1,4 @@
-﻿using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Commands;
 using Getting_Real_B1_2026.Models;
 using Getting_Real_B1_2026.Views;
 using System;
@@ -29,11 +29,6 @@ namespace Getting_Real_B1_2026.Windows
             DataContext = new ExistingCustomerViewModel();
         }
 
-        private void Window_Closed(object sender, EventArgs e)
-        {
-            Application.Current.Shutdown();
-        }
-
         private void btnSelectCustomer_Click(object sender, RoutedEventArgs e)
         {
             if (lbCustomers.SelectedItem is not Customer selectedCustomer)
@@ -44,7 +39,7 @@ namespace Getting_Real_B1_2026.Windows
 
             RegisterBicycleWindow window = new RegisterBicycleWindow(selectedCustomer);
             window.Show();
-            this.Hide();
+            this.Close();
         }
 
 

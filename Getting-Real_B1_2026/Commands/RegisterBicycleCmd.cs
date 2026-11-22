@@ -1,4 +1,4 @@
-﻿using Getting_Real_B1_2026.Windows;
+using Getting_Real_B1_2026.Windows;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -22,7 +22,7 @@ namespace Getting_Real_B1_2026.Commands
 
                 CustomerWindow window = new CustomerWindow(); //Opretter en instans af objektet
                 window.Show(); //Vis det nye vindue
-                vm.Hide(); //Skjuler den nuværende vindue
+                vm.Close(); //Lukker det nuværende vindue
 
             }
         }
