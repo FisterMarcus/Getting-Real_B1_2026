@@ -8,20 +8,45 @@
         WindowStartupLocation="CenterOwner" Background="White" FontFamily="Arial">
     <Window.Resources>
         <DataTemplate x:Key="CustomerCard">
-            <Canvas Width="280" Height="132">
-                <Path Stroke="Black" StrokeThickness="0.8" Fill="White"
+            <Canvas Width="280" Height="132" Background="Transparent">
+
+                <Path Stroke="Black"
+                      StrokeThickness="0.8"
+                      Fill="White"
                       Data="M 15,1 A 7,6.5 0 1 1 14.99,1 Z M 2,29 C 2,12 28,12 28,29 Q 28,32 25,32 L 5,32 Q 2,32 2,29 Z"/>
-                <TextBlock Canvas.Left="62" FontSize="16" Text="{Binding Name}" d:Text="Egon Einer"/>
-                <TextBlock Canvas.Left="62" Canvas.Top="19" FontSize="10" Text="{Binding PhoneNumber}" d:Text="+45 97636746"/>
-                <Path Stroke="Black" StrokeThickness="1.6" Data="M 15,35 V 105 M 15,56 H 32 M 15,91 H 32"/>
-                <ItemsControl Canvas.Left="35" Canvas.Top="40" ItemsSource="{Binding Bicycles}"
+
+                <TextBlock Canvas.Left="62"
+                           FontSize="16"
+                           Text="{Binding Name}"
+                           d:Text="Egon Einer"/>
+
+                <TextBlock Canvas.Left="62"
+                           Canvas.Top="19"
+                           FontSize="10"
+                           Text="{Binding PhoneNumber}"
+                           d:Text="+45 97636746"/>
+
+                <Path Stroke="Black"
+                      StrokeThickness="1.6"
+                      Data="M 15,35 V 105 M 15,56 H 32 M 15,91 H 32"/>
+
+                <ItemsControl Canvas.Left="35"
+                              Canvas.Top="40"
+                              ItemsSource="{Binding Bicycles}"
                               d:ItemsSource="{d:SampleData ItemCount=2}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Canvas Width="200" Height="35">
-                                <Path Stroke="Black" StrokeThickness="1.6" StrokeLineJoin="Round"
+                                <Path Stroke="Black"
+                                      StrokeThickness="1.6"
+                                      StrokeLineJoin="Round"
                                       Data="M 8,13 A 8,8 0 1 1 7.99,13 Z M 30,13 A 8,8 0 1 1 29.99,13 Z M 8,21 L 14,6 H 24 L 17,21 H 8 M 17,21 L 12,8 M 10,5 H 17 M 30,21 L 23,4 H 28"/>
-                                <TextBlock Canvas.Left="60" Canvas.Top="10" FontSize="10" Text="{Binding}" d:Text="Cykel1 info"/>
+
+                                <TextBlock Canvas.Left="60"
+                                           Canvas.Top="10"
+                                           FontSize="10"
+                                           Text="{Binding}"
+                                           d:Text="Cykel1 info"/>
                             </Canvas>
                         </DataTemplate>
                     </ItemsControl.ItemTemplate>
@@ -29,58 +54,138 @@
             </Canvas>
         </DataTemplate>
     </Window.Resources>
+
     <Viewbox Stretch="Uniform">
-        <Border Width="628" Height="480" BorderBrush="#444" BorderThickness="1">
+        <Border Width="628"
+                Height="480"
+                BorderBrush="#444"
+                BorderThickness="1">
+
             <Canvas>
-                <Path Stroke="#444" Data="M 173,43 H 226 V 218 M 226,269 V 444 H 173 M 217,233 V 256 M 235,233 V 256"/>
-                <Image Canvas.Left="32" Canvas.Top="183" Width="130" Height="97" Source="/Images/VektoLogo.png"/>
-                <Grid Canvas.Left="330" Canvas.Top="43" Width="192" Height="27">
-                    <TextBox x:Name="SearchBox" VerticalContentAlignment="Center" Padding="3,0,24,0"
-                             FontSize="14" AutomationProperties.Name="Søg efter kunde" TextChanged="SearchChanged"/>
-                    <TextBlock Margin="5,0" VerticalAlignment="Center" Text="tbTekstfelt" FontSize="14" IsHitTestVisible="False">
+                <Path Stroke="#444"
+                      Data="M 173,43 H 226 V 218 M 226,269 V 444 H 173 M 217,233 V 256 M 235,233 V 256"/>
+
+                <Image Canvas.Left="32"
+                       Canvas.Top="183"
+                       Width="130"
+                       Height="97"
+                       Source="/Images/VektoLogo.png"/>
+
+                <Grid Canvas.Left="330"
+                      Canvas.Top="43"
+                      Width="192"
+                      Height="27">
+
+                    <TextBox x:Name="SearchBox"
+                             VerticalContentAlignment="Center"
+                             Padding="3,0,24,0"
+                             FontSize="14"
+                             AutomationProperties.Name="Søg efter kunde"
+                             TextChanged="SearchChanged"/>
+
+                    <TextBlock Margin="5,0"
+                               VerticalAlignment="Center"
+                               Text="tbTekstfelt"
+                               FontSize="14"
+                               IsHitTestVisible="False">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}"
+                                                 Value="">
                                         <Setter Property="Visibility" Value="Visible"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
                         </TextBlock.Style>
                     </TextBlock>
-                    <Path HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,5,0" Stroke="#51A9FF"
-                          IsHitTestVisible="False" Data="M 9,1 A 4.5,4.5 0 1 1 8.99,1 Z M 6,9 L 1,16"/>
+
+                    <Path HorizontalAlignment="Right"
+                          VerticalAlignment="Center"
+                          Margin="0,0,5,0"
+                          Stroke="#51A9FF"
+                          IsHitTestVisible="False"
+                          Data="M 9,1 A 4.5,4.5 0 1 1 8.99,1 Z M 6,9 L 1,16"/>
                 </Grid>
-                <Path Stroke="#444" Data="M 287,78 V 96 M 287,87 H 566 M 566,78 V 96"/>
-                <Border Canvas.Left="255" Canvas.Top="104" Width="336" Height="315" BorderBrush="#444" BorderThickness="1" Padding="22,16,7,11">
-                    <ScrollViewer VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled">
-                        <ItemsControl x:Name="Cards" ItemTemplate="{StaticResource CustomerCard}"
-                                      d:ItemsSource="{d:SampleData ItemCount=2}">
-                            <ItemsControl.ItemContainerStyle>
-                                <Style TargetType="ContentPresenter">
-                                    <Setter Property="Margin" Value="0,0,0,16"/>
-                                </Style>
-                            </ItemsControl.ItemContainerStyle>
-                            <ItemsControl.Template>
-                                <ControlTemplate TargetType="ItemsControl">
-                                    <Grid>
-                                        <ItemsPresenter/>
-                                        <Path x:Name="Divider" VerticalAlignment="Top" HorizontalAlignment="Left"
-                                              Stroke="#444" Data="M 0,132 H 279 M 0,136 H 279"/>
-                                    </Grid>
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="HasItems" Value="False">
-                                            <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </ItemsControl.Template>
-                        </ItemsControl>
-                    </ScrollViewer>
+
+                <Path Stroke="#444"
+                      Data="M 287,78 V 96 M 287,87 H 566 M 566,78 V 96"/>
+
+                <Border Canvas.Left="255"
+                        Canvas.Top="104"
+                        Width="336"
+                        Height="315"
+                        BorderBrush="#444"
+                        BorderThickness="1"
+                        Padding="22,16,7,11">
+
+                    <ListBox x:Name="Cards"
+                             ItemTemplate="{StaticResource CustomerCard}"
+                             SelectionMode="Single"
+                             Background="White"
+                             BorderThickness="0"
+                             Padding="0"
+                             ScrollViewer.VerticalScrollBarVisibility="Visible"
+                             ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                             d:ItemsSource="{d:SampleData ItemCount=2}">
+
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment"
+                                        Value="Stretch"/>
+                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Margin" Value="0,0,0,12"/>
+                                <Setter Property="Background" Value="Transparent"/>
+
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListBoxItem">
+                                            <Border x:Name="CardBorder"
+                                                    Background="{TemplateBinding Background}"
+                                                    BorderBrush="#444"
+                                                    BorderThickness="0,0,0,1"
+                                                    Padding="0,0,0,3">
+                                                <ContentPresenter/>
+                                            </Border>
+
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver"
+                                                         Value="True">
+                                                    <Setter TargetName="CardBorder"
+                                                            Property="Background"
+                                                            Value="#F0F6FA"/>
+                                                </Trigger>
+
+                                                <Trigger Property="IsSelected"
+                                                         Value="True">
+                                                    <Setter TargetName="CardBorder"
+                                                            Property="Background"
+                                                            Value="#D7EBFA"/>
+                                                    <Setter TargetName="CardBorder"
+                                                            Property="BorderBrush"
+                                                            Value="#2878B5"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
                 </Border>
-                <Button Canvas.Left="364" Command="{Binding BackCmd}" CommandParameter="{Binding}" Canvas.Top="426" Width="119" Height="24" FontSize="18"
-                        FontWeight="Bold" Content="Tilbage" Click="BackClicked" IsCancel="True"/>
+
+                <Button Canvas.Left="364"
+                        Canvas.Top="426"
+                        Width="119"
+                        Height="24"
+                        FontSize="18"
+                        FontWeight="Bold"
+                        Content="Tilbage"
+                        Command="{Binding BackCmd}"
+                        CommandParameter="{Binding}"
+                        Click="BackClicked"
+                        IsCancel="True"/>
             </Canvas>
         </Border>
     </Viewbox>

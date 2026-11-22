@@ -35,8 +35,7 @@
                     HorizontalAlignment="Left"
                     VerticalAlignment="Bottom"
                     Width="100" Height="32"
-                    FontWeight="Bold" FontSize="15" 
-                    FontFamily="Calibri" BorderBrush="Black" 
+                    BorderBrush="Black" 
                     Grid.Column="1" Margin="92,0,0,38"
                     />
 

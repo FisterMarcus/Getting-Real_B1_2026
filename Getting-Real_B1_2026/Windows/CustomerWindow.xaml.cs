@@ -19,6 +19,7 @@ namespace Getting_Real_B1_2026.Windows
     public partial class CustomerWindow : Window
     {
         public ICommand BackCmd { get; } = new BackCmd();
+        public ICommand NextWindowCmd { get; } = new NextWindowCmd();
         public CustomerWindow()
         {
             InitializeComponent();
