@@ -1,11 +1,11 @@
 Customer: 1;Maja Jensen;22113344;maja@example.dk
 Bicycle: 101;Trek;FX 2
-Repair: Bagbremsen skal justeres;Oprettet;2026-11-18
-Agreement: 450;2026-11-25
+Repair: Bagbremsen skal justeres;Oprettet
+Agreement: 450;25-11-2026
 Bicycle: 102;Cube;Aim
-Repair: Skift kæde;Oprettet;2026-11-18
-Agreement: 300;2026-11-26
+Repair: Skift kæde;Oprettet
+Agreement: 300;22-11-2026
 Customer: 2;Jonas Hansen;44556677;jonas@example.dk
 Bicycle: 103;Giant;Escape
-Repair: Skift kæde;Oprettet;2026-12-18
-Agreement: 300;2026-11-26
+Repair: Skift kæde;Oprettet
+Agreement: 300;21-11-2026
