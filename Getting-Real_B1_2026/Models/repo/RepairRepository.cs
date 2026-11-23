@@ -27,6 +27,7 @@ namespace Getting_Real_B1_2026.Models.repo
         public Repair Add(string workDescripton, Bicycle bicycle)
         {
             Repair repair = new Repair(workDescripton);
+            DataHandler.SaveRepair(repair, bicycle);
             Repairs.Add(repair);
             //DataHandler.SaveRepair(repair, bicycle); 
             // Vi skal lave en saveRepair, hvor den kan gemme repair på selve bicycle
