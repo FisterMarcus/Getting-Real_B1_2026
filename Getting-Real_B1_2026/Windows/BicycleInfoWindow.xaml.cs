@@ -8,6 +8,8 @@ namespace Getting_Real_B1_2026.Windows
 {
     public partial class BicycleInfoWindow : Window
     {
+
+        private Datahandler DataHandler;
         public ICommand BackCmd { get; } = new BackCmd();
         public BicycleInfoWindow()
         {
@@ -17,10 +19,22 @@ namespace Getting_Real_B1_2026.Windows
 
         public BicycleInfoWindow(Customer customer) : this()
         {
+            DataHandler = new Datahandler();
             tbCustomerName.Text = customer.Name;
             tbPhoneNumber.Text = customer.PhoneNumber;
             cbBicycles.ItemsSource = customer.Bicycles;
             cbBicycles.SelectedIndex = customer.Bicycles.Count > 0 ? 0 : -1;
+            
+            if (cbBicycles.SelectedItem is Bicycle bicycle)
+            {
+                Agreement agreement = DataHandler.GetAgreementByBicycle(bicycle);
+                if (agreement != null)
+                {
+                    tbPrice.Text = agreement.AgreedPrice.ToString();
+                    tbPickupDate.Text = agreement.AgreedPickupDate.ToString();
+                }
+            }
+            
         }
 
         private void BicycleSelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -29,6 +43,13 @@ namespace Getting_Real_B1_2026.Windows
             {
                 tbBrand.Text = bicycle.Brand;
                 tbModel.Text = bicycle.Model;
+                Agreement agreement = DataHandler.GetAgreementByBicycle(bicycle);
+                if (agreement != null)
+                {
+                    tbPrice.Text = agreement.AgreedPrice.ToString();
+                    tbPickupDate.Text = agreement.AgreedPickupDate.ToString();
+                }
+
             }
         }
     }

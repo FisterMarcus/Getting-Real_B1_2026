@@ -22,10 +22,10 @@ namespace Getting_Real_B1_2026.Models.repo
             Agreements = DataHandler.LoadAgreement();
         }
 
-        public Agreement Add(Bicycle bicycle,Repair repair, double agreedPrice, DateTime agreedPickupDate)
+        public Agreement Add(Bicycle bicycle, double agreedPrice, DateTime agreedPickupDate)
         {
             Agreement agreement = new Agreement(agreedPrice, agreedPickupDate);
-            DataHandler.SaveAgreement(bicycle, repair, agreement);
+            DataHandler.SaveAgreement(bicycle, agreement);
             Agreements.Add(agreement);
             // Den skal laves derudover, så vi kan save en agreement på en bestemt bicycle
             return agreement;

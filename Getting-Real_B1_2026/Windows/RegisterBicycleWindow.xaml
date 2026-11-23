@@ -20,6 +20,8 @@
             <Button x:Name="btnCreateCase" 
                     Content="Opret Sag" 
                     Style="{StaticResource RoundedButton}" 
+                    Command="{Binding CreateCaseCmd}"
+                    CommandParameter="{Binding}"
                     HorizontalAlignment="Right"
                     VerticalAlignment="Bottom"
                     Width="100" Height="32"
