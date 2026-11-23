@@ -180,14 +180,97 @@ namespace Getting_Real_B1_2026.Models
                              // Returnerer om kunden blev slettet.
         }
 
+
+        public void SaveRepair(Repair repair, Bicycle bicycle)
+        {
+            List<string> lines = new List<string>();
+            bool bicycleFound = false;
+
+            using (StreamReader reader = new StreamReader(fileName))
+            {
+                string? line;
+
+                while ((line = reader.ReadLine()) != null)
+                {
+                    lines.Add(line);
+
+                    if (!bicycleFound &&
+                        line.StartsWith($"Bicycle: {bicycle.BicycleID};"))
+                    {
+                        lines.Add(repair.ToString());
+                        bicycleFound = true;
+                    }
+                }
+            }
+
+            if (!bicycleFound)
+            {
+                throw new InvalidOperationException(
+                    $"Bicycle {bicycle.BicycleID} was not found in the database.");
+            }
+
+            File.WriteAllLines(fileName, lines);
+        }
+
+
         //Mangler at gøre ligesom ved SaveBicycle, men vi skal tilføje et step, hvor det så skal være under repair.
         //HVilket vil sige vi mangler en save repair ogs.
-        public void SaveAgreement(Agreement agreement)
+        public void SaveAgreement(Bicycle bicycle,Repair repair, Agreement agreement)
         {
-            using (StreamWriter writer = new StreamWriter(fileName, true))
+
+            List<string> Lines = new List<string>();
+            bool bicycleFound = false;
+            bool repairFound = false;
+            bool correctBicycle = false;
+
+            using (StreamReader reader = new StreamReader(fileName))
             {
-                writer.WriteLine(agreement.ToString());
+                string? line;
+
+                while ((line = reader.ReadLine()) != null)
+                {
+
+                    Lines.Add(line);
+
+                    if (line.StartsWith("Customer: "))
+                    {
+                        correctBicycle = false;
+                    }
+
+                    else if (line.StartsWith("Bicycle: "))
+                    {
+
+                        correctBicycle = line.StartsWith($"Bicycle: {bicycle.BicycleID};");
+
+                        if (correctBicycle)
+                        {
+                            bicycleFound = true;
+                        }
+                    }
+                        
+                        if (correctBicycle && !repairFound && line == repair.ToString())
+                        {
+
+                        Lines.Add(agreement.ToString());
+                        repairFound = true;
+                         }
+
+                    
+                          
+                    
+                    
+                }
             }
+
+            if (!bicycleFound)
+            {
+                throw new InvalidOperationException("Bicycle was not found in database.");
+            }
+            if (!repairFound)
+            {
+                throw new InvalidOperationException("Repair was not found in database.");
+            }
+            File.WriteAllLines(fileName, Lines);
         }
 
         public List<Agreement> LoadAgreement()
