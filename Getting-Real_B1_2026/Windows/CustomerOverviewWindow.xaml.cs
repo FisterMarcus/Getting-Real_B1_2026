@@ -25,7 +25,8 @@ namespace Getting_Real_B1_2026.Windows
         {
             viewModel.SearchText = SearchBox.Text.Trim();
         }
-
+        //Q her:
+        //Tænker vi ikke vi skal commandbinde denne OpenBicycleInfoClicked?
         private void OpenBicycleInfoClicked(object sender, RoutedEventArgs e)
         {
             if (Cards.SelectedItem is not Customer customer)

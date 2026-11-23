@@ -14,8 +14,27 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
         
-            <Button x:Name="btnRegisterBicycle" Command="{Binding RegisterBicycleCmd}" CommandParameter="{Binding}"  Content="Registrer cykel" Style="{StaticResource RoundedButton}" Margin="474,302,85,85" FontWeight="Bold" FontSize="30" FontFamily="Calibri" BorderBrush="Black"></Button>
-            <Button x:Name="btnOversigt" Click="OpenCustomerOverview" Margin="85,302,474,86" Content="Oversigt" Style="{StaticResource RoundedButton}" FontWeight="Bold" FontSize="30" FontFamily="Calibri" BorderBrush="Black" RenderTransformOrigin="1.279,0.393"/>
+            <Button x:Name="btnRegisterBicycle" 
+                    Command="{Binding RegisterBicycleCmd}" 
+                    CommandParameter="{Binding}"  
+                    Content="Registrer cykel" 
+                    Style="{StaticResource RoundedButton}" 
+                    Margin="474,302,85,85" FontWeight="Bold" 
+                    FontSize="30" 
+                    FontFamily="Calibri" 
+                    BorderBrush="Black"></Button>
+            
+            <Button x:Name="btnOversigt" 
+                    Click="OpenCustomerOverview" 
+                    Margin="85,302,474,86" 
+                    Content="Oversigt" 
+                    Style="{StaticResource RoundedButton}" 
+                    FontWeight="Bold" 
+                    FontSize="30" 
+                    FontFamily="Calibri" 
+                    BorderBrush="Black" 
+                    RenderTransformOrigin="1.279,0.393"/>
+            
             <Image x:Name="imVekto"
                    HorizontalAlignment="Left"
                    Height="229"

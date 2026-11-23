@@ -13,12 +13,12 @@
                    Width="130" Height="100" HorizontalAlignment="Left"
                    VerticalAlignment="Top" Margin="44,158,0,0"/>
 
-            <Path Stroke="#555" StrokeThickness="1"
+            <Path Stroke="Black" StrokeThickness="1"
                   Data="M 165,22 H 215 V 189 M 215,237 V 404 H 165 M 207,202 V 224 M 224,202 V 224"/>
 
             <Border Width="322" Height="366" HorizontalAlignment="Left"
                     VerticalAlignment="Top" Margin="248,5,0,0"
-                    BorderBrush="#444" BorderThickness="1">
+                    BorderBrush="DimGray" BorderThickness="1">
                 <Grid Margin="15,3,20,7">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="67"/>
@@ -48,22 +48,22 @@
                             <Setter Property="HorizontalAlignment" Value="Left"/>
                             <Setter Property="VerticalAlignment" Value="Center"/>
                             <Setter Property="VerticalContentAlignment" Value="Center"/>
-                            <Setter Property="BorderBrush" Value="#444"/>
+                            <Setter Property="BorderBrush" Value="DimGray"/>
                             <Setter Property="BorderThickness" Value="1"/>
                             <Setter Property="Padding" Value="3,0"/>
                         </Style>
                     </Grid.Resources>
 
-                    <Label Content="Navn" Margin="12,0,0,0"/>
+                    <Label Content="Navn:" Margin="12,0,0,0"/>
                     <TextBlock x:Name="tbCustomerName" Grid.Column="1"
                                FontSize="14" VerticalAlignment="Center"
                                d:Text="Mogens Efe Heningsen"/>
-                    <Label Grid.Row="1" Content="Tlf. nr." Margin="12,0,0,0"/>
+                    <Label Grid.Row="1" Content="Telefon nr." Margin="12,0,0,0"/>
                     <TextBlock x:Name="tbPhoneNumber" Grid.Row="1" Grid.Column="1"
                                FontSize="10" VerticalAlignment="Center" d:Text="+45 97636746"/>
 
                     <Label Grid.Row="2" Content="Cykel:" Target="{Binding ElementName=cbBicycles}"/>
-                    <ComboBox x:Name="cbBicycles" Grid.Row="2" Grid.Column="1"
+                    <ComboBox x:Name="cbBicycles" Grid.Row="2" Grid.Column="1" BorderBrush="DimGray" BorderThickness="1"
                               Width="167" Height="22" HorizontalAlignment="Left"
                               VerticalAlignment="Center" SelectionChanged="BicycleSelectionChanged">
                         <ComboBox.ItemTemplate>
@@ -79,25 +79,36 @@
                             </DataTemplate>
                         </ComboBox.ItemTemplate>
                     </ComboBox>
-                    <Label Grid.Row="3" Content="Brand:" Target="{Binding ElementName=tbBrand}"/>
-                    <TextBox x:Name="tbBrand" Grid.Row="3" Grid.Column="1"/>
-                    <Label Grid.Row="4" Content="Model" Target="{Binding ElementName=tbModel}"/>
-                    <TextBox x:Name="tbModel" Grid.Row="4" Grid.Column="1"/>
-                    <Label Grid.Row="5" Content="Price" Target="{Binding ElementName=tbPrice}"/>
-                    <TextBox x:Name="tbPrice" Grid.Row="5" Grid.Column="1"/>
-                    <Label Grid.Row="6" Content="Pickup-date:" Target="{Binding ElementName=tbPickupDate}"/>
-                    <TextBox x:Name="tbPickupDate" Grid.Row="6" Grid.Column="1"/>
-                    <Label Grid.Row="7" Content="Status" Target="{Binding ElementName=cbStatus}"/>
-                    <ComboBox x:Name="cbStatus" Grid.Row="7" Grid.Column="1"
+                    <Label Grid.Row="3" Content="Mærke:" Target="{Binding ElementName=tbBrand}"/>
+                    <TextBox x:Name="tbBrand" Grid.Row="3" Grid.Column="1" BorderBrush="DimGray" BorderThickness="1"/>
+                    <Label Grid.Row="4" Content="Model:" Target="{Binding ElementName=tbModel}"/>
+                    <TextBox x:Name="tbModel" Grid.Row="4" Grid.Column="1" BorderBrush="DimGray" BorderThickness="1"/>
+                    <Label Grid.Row="5" Content="Pris DKK:" Target="{Binding ElementName=tbPrice}"/>
+                    <TextBox x:Name="tbPrice" Grid.Row="5" Grid.Column="1" BorderBrush="DimGray" BorderThickness="1"/>
+                    <Label Grid.Row="6" Content="Pickup-dato:" Target="{Binding ElementName=tbPickupDate}"/>
+                    <TextBox x:Name="tbPickupDate" Grid.Row="6" Grid.Column="1" BorderBrush="DimGray" BorderThickness="1"/>
+                    <Label Grid.Row="7" Content="Status:" Target="{Binding ElementName=cbStatus}"/>
+                    <ComboBox x:Name="cbStatus" Grid.Row="7" Grid.Column="1 "
                               Width="167" Height="22" HorizontalAlignment="Left"
-                              VerticalAlignment="Center" FontSize="10"
+                              VerticalAlignment="Center" FontSize="10" BorderBrush="DimGray" BorderThickness="1"
                               d:ItemsSource="{d:SampleData ItemCount=3}" d:SelectedIndex="0"/>
                     <Label Grid.Row="8" Content="Diagnose:" Target="{Binding ElementName=tbDiagnose}"/>
-                    <TextBox x:Name="tbDiagnose" Grid.Row="9" Grid.ColumnSpan="2"
-                             Width="Auto" Height="Auto" HorizontalAlignment="Stretch"
-                             VerticalAlignment="Stretch" VerticalContentAlignment="Top"
-                             AcceptsReturn="True" TextWrapping="Wrap"
-                             VerticalScrollBarVisibility="Auto" Padding="3" d:Text="tbDiagnose"/>
+                    
+                    <TextBox x:Name="tbDiagnose" 
+                             Grid.Row="9" 
+                             Grid.ColumnSpan="2"
+                             Width="Auto" 
+                             Height="Auto" 
+                             HorizontalAlignment="Stretch"
+                             VerticalAlignment="Stretch" 
+                             VerticalContentAlignment="Top"
+                             AcceptsReturn="True" 
+                             TextWrapping="Wrap"
+                             VerticalScrollBarVisibility="Auto" 
+                             Padding="3" 
+                             d:Text="tbDiagnose"
+                             BorderBrush="DimGray" BorderThickness="1"
+                             />
                 </Grid>
             </Border>
 
@@ -109,12 +120,13 @@
                     Padding="4,0"
                     HorizontalAlignment="Left" 
                     VerticalAlignment="Top"
-                    Margin="265,383,0,0" 
-                    Width="114" Height="24"
+                    Margin="248,379,0,0" 
+                    Width="114" 
+                    Height="28"
                     FontFamily="Calibri" 
                     FontSize="18" 
                     FontWeight="Bold"/>
-            
+
             <Button x:Name="btnUpdateCase"
                     Command="{Binding NextWindowCmd}"
                     CommandParameter="{Binding}"
@@ -123,9 +135,9 @@
                     Padding="4,0"
                     HorizontalAlignment="Left" 
                     VerticalAlignment="Top"
-                    Margin="429,383,0,0" 
-                    Width="125" 
-                    Height="24"
+                    Margin="409,379,0,0" 
+                    Width="161" 
+                    Height="28"
                     FontFamily="Calibri" 
                     FontSize="18" 
                     FontWeight="Bold"/>

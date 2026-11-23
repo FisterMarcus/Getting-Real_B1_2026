@@ -11,23 +11,23 @@
             <Grid Width="280" MinHeight="132" Background="Transparent">
                 <Canvas>
 
-                <Path Stroke="Black"
+                    <Path Stroke="Black"
                       StrokeThickness="0.8"
                       Fill="White"
                       Data="M 15,1 A 7,6.5 0 1 1 14.99,1 Z M 2,29 C 2,12 28,12 28,29 Q 28,32 25,32 L 5,32 Q 2,32 2,29 Z"/>
 
-                <TextBlock Canvas.Left="62"
+                    <TextBlock Canvas.Left="62"
                            FontSize="16"
                            Text="{Binding Name}"
                            d:Text="Egon Einer"/>
 
-                <TextBlock Canvas.Left="62"
+                    <TextBlock Canvas.Left="62"
                            Canvas.Top="19"
                            FontSize="10"
                            Text="{Binding PhoneNumber}"
                            d:Text="+45 97636746"/>
 
-                <Path Stroke="Black"
+                    <Path Stroke="Black"
                       StrokeThickness="1.6"
                       Data="M 15,35 V 105 M 15,56 H 32 M 15,91 H 32"/>
 
@@ -183,23 +183,34 @@
                     </ListBox>
                 </Border>
 
-                <Button Canvas.Left="272"
+                <Button Canvas.Left="255"
                         Canvas.Top="426"
                         Width="119"
-                        Height="24"
+                        Height="35"
                         Content="Tilbage"
                         Command="{Binding BackCmd}"
                         CommandParameter="{Binding}"
                         Style="{StaticResource RoundedButton}"
+                        FontFamily="Calibri"
+                        
+                        FontSize="18" 
+                        FontWeight="Bold" 
+                        HorizontalAlignment="Left" 
+                        VerticalAlignment="Center"
                         />
 
                 <Button x:Name="btnOpenBicycleInfo"
-                        Canvas.Left="408" Canvas.Top="426"
-                        Width="166" Height="24"
+                        Canvas.Left="409" Canvas.Top="426"
+                        Width="180" Height="35"
                         Content="Vis cykelinfo"
                         Style="{StaticResource RoundedButton}"
-                        Padding="4,0" FontSize="16" FontWeight="Bold"
-                        Click="OpenBicycleInfoClicked"/>
+                        Padding="4,0" 
+                        FontSize="18" 
+                        FontWeight="Bold"
+                        FontFamily="Calibri"
+                        Click="OpenBicycleInfoClicked" 
+                        HorizontalAlignment="Left" 
+                        VerticalAlignment="Center"/>
             </Canvas>
         </Border>
     </Viewbox>
