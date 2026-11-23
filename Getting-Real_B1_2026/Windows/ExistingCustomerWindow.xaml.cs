@@ -28,7 +28,8 @@ namespace Getting_Real_B1_2026.Windows
             InitializeComponent();
             DataContext = new ExistingCustomerViewModel();
         }
-
+        //Q her:
+        //Skal vi ikke det samme, som jeg nævnte en anden klasse (CommandBinde)
         private void btnSelectCustomer_Click(object sender, RoutedEventArgs e)
         {
             if (lbCustomers.SelectedItem is not Customer selectedCustomer)
@@ -49,5 +50,14 @@ namespace Getting_Real_B1_2026.Windows
 
         }
 
+        private void tbDiagnose_IsHitTestVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+
+        }
+
+        private void tbSearch_IsHitTestVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+
+        }
     }
 }
