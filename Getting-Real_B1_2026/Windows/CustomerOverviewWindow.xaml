@@ -66,11 +66,11 @@
     <Viewbox Stretch="Uniform">
         <Border Width="628"
                 Height="480"
-                BorderBrush="#444"
+                BorderBrush="Gray"
                 BorderThickness="1">
 
             <Canvas>
-                <Path Stroke="#444"
+                <Path Stroke="Gray"
                       Data="M 173,43 H 226 V 218 M 226,269 V 444 H 173 M 217,233 V 256 M 235,233 V 256"/>
 
                 <Image Canvas.Left="32"
@@ -117,14 +117,14 @@
                           Data="M 9,1 A 4.5,4.5 0 1 1 8.99,1 Z M 6,9 L 1,16"/>
                 </Grid>
 
-                <Path Stroke="#444"
+                <Path Stroke="Gray"
                       Data="M 287,78 V 96 M 287,87 H 566 M 566,78 V 96"/>
 
                 <Border Canvas.Left="255"
                         Canvas.Top="104"
                         Width="336"
                         Height="315"
-                        BorderBrush="#444"
+                        BorderBrush="Gray"
                         BorderThickness="1"
                         Padding="22,16,7,11">
 
@@ -151,7 +151,7 @@
                                         <ControlTemplate TargetType="ListBoxItem">
                                             <Border x:Name="CardBorder"
                                                     Background="{TemplateBinding Background}"
-                                                    BorderBrush="#444"
+                                                    BorderBrush="Gray"
                                                     BorderThickness="0,0,0,1"
                                                     Padding="0,0,0,3">
                                                 <ContentPresenter/>
@@ -162,14 +162,14 @@
                                                          Value="True">
                                                     <Setter TargetName="CardBorder"
                                                             Property="Background"
-                                                            Value="#F0F6FA"/>
+                                                            Value="White"/>
                                                 </Trigger>
 
                                                 <Trigger Property="IsSelected"
                                                          Value="True">
                                                     <Setter TargetName="CardBorder"
                                                             Property="Background"
-                                                            Value="#D7EBFA"/>
+                                                            Value="WhiteSmoke"/>
                                                     <Setter TargetName="CardBorder"
                                                             Property="BorderBrush"
                                                             Value="#2878B5"/>

@@ -13,12 +13,12 @@
                    Width="130" Height="100" HorizontalAlignment="Left"
                    VerticalAlignment="Top" Margin="44,158,0,0"/>
 
-            <Path Stroke="#555" StrokeThickness="1"
+            <Path Stroke="Gray" StrokeThickness="1"
                   Data="M 165,22 H 215 V 189 M 215,237 V 404 H 165 M 207,202 V 224 M 224,202 V 224"/>
 
             <Border Width="322" Height="366" HorizontalAlignment="Left"
                     VerticalAlignment="Top" Margin="248,5,0,0"
-                    BorderBrush="#444" BorderThickness="1">
+                    BorderBrush="LightGray" BorderThickness="1">
                 <Grid Margin="15,3,20,7">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="67"/>
@@ -48,7 +48,7 @@
                             <Setter Property="HorizontalAlignment" Value="Left"/>
                             <Setter Property="VerticalAlignment" Value="Center"/>
                             <Setter Property="VerticalContentAlignment" Value="Center"/>
-                            <Setter Property="BorderBrush" Value="#444"/>
+                            <Setter Property="BorderBrush" Value="Gray"/>
                             <Setter Property="BorderThickness" Value="1"/>
                             <Setter Property="Padding" Value="3,0"/>
                         </Style>
