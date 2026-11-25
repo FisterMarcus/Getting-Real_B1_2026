@@ -20,7 +20,7 @@ namespace Getting_Real_B1_2026.Models
             get { return agreedPickupDate; }
         }
 
-        public Agreement(double agreedprice, DateTime agreedPickUpdate)
+        public Agreement(double agreedprice, DateTime agreedPickupDate)
         {
             AgreedPrice = agreedprice;
             AgreedPickupDate = agreedPickupDate;

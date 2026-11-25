@@ -27,7 +27,6 @@ namespace Getting_Real_B1_2026.Models.repo
             Agreement agreement = new Agreement(agreedPrice, agreedPickupDate);
             DataHandler.SaveAgreement(bicycle, agreement);
             Agreements.Add(agreement);
-            // Den skal laves derudover, så vi kan save en agreement på en bestemt bicycle
             return agreement;
         }
         public void Remove(Agreement agreement)
@@ -37,20 +36,6 @@ namespace Getting_Real_B1_2026.Models.repo
         public List<Agreement> GetAll()
         {
             return Agreements;
-        }
-        public Agreement? Get(int agreedPrice)
-        {
-
-            foreach (Agreement k in Agreements)
-            {
-                if (k.AgreedPrice == agreedPrice)
-                {
-                    return k;
-                }
-            }
-
-            return null;
-
         }
     }
 }
