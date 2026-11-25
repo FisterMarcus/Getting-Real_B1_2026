@@ -443,7 +443,7 @@ namespace Getting_Real_B1_2026.Models
                         Enum.TryParse<RepairStatus>(data[1], out RepairStatus status);
 
                         repair = new Repair(workDescription, status);
-                        continue;
+                        break;
                     }
 
                 }
