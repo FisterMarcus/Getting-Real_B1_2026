@@ -4,7 +4,7 @@ using System.Windows.Controls;
 using Getting_Real_B1_2026.Models;
 using System.Windows.Input;
 
-namespace Getting_Real_B1_2026.Windows
+namespace Getting_Real_B1_2026.View
 {
     public partial class BicycleInfoWindow : Window
     {
