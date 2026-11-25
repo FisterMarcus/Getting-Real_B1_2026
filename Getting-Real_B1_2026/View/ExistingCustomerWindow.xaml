@@ -35,7 +35,7 @@
                     <Style TargetType="Button" BasedOn="{StaticResource RoundedButton}">
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding SelectedItem, ElementName=lbCustomers}" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Opacity" Value="0.45"/>
                                 <Setter Property="IsEnabled" Value="False"/>
                             </DataTrigger>
                         </Style.Triggers>
