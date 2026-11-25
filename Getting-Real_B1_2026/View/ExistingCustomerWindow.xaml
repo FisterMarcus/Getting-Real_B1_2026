@@ -19,18 +19,18 @@
             </Grid.RowDefinitions>
 
             <Button x:Name="btnCreateCase" 
-                    Content="Vælg kunde" 
+                    Content="Valgte kunde" 
                     Click="btnSelectCustomer_Click"
                     HorizontalAlignment="Left"
                     VerticalAlignment="Bottom"
-                    Width="155" 
+                    Width="162" 
                     Height="39"
                     FontWeight="Bold" 
                     FontSize="18" 
                     FontFamily="Calibri" 
                     BorderBrush="Black"
                     Grid.Column="1" 
-                    Margin="320,0,0,31">
+                    Margin="313,0,0,31">
                 <Button.Style>
                     <Style TargetType="Button" BasedOn="{StaticResource RoundedButton}">
                         <Style.Triggers>
@@ -57,7 +57,7 @@
                     FontFamily="Calibri" 
                     BorderBrush="Black" 
                     Grid.Column="1" 
-                    Margin="26,0,0,31"
+                    Margin="23,0,0,31"
                     />
 
             <Image x:Name="imVekto"
