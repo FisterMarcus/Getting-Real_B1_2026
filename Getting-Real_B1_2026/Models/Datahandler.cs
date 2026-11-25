@@ -145,29 +145,38 @@ namespace Getting_Real_B1_2026.Models
         //Ikke testet
         public bool RemoveCustomer(int customerID)
         {
-            List<string> remainingLines = new List<string>(); // Opretter en liste over de linjer, der skal beholdes.
-                                                              // removed bruges til at kontrollere, om kunden bliver fundet.
-            bool removed = false; // Starter som false, da kunden endnu ikke er fundet.
-                                  // Ændres til true, hvis vi finder en kunde med det ønskede ID.
+            List<string> remainingLines = new List<string>(); 
+            bool removed = false;  // Holder styr på, om kunden er blevet fundet og slettet.
+            bool skipLines = false; // Holder styr på, om vi skal springe linjer over.                     
             using (StreamReader reader = new StreamReader(fileName))
             {
-                string? line; // Åbner filen og læser én linje ad gangen,
-                              // indtil der ikke er flere linjer tilbage.
-                while ((line = reader.ReadLine()) != null) // While loopet kører så længe der er linjer at læse
+                string? line;
+                while ((line = reader.ReadLine()) != null) // Læser én linje ad gangen, indtil filen er slut.
                 {
-                    if (line.StartsWith("Customer: ")) // Kontrollerer om linjen indeholder en kunde.
+                    if (line.StartsWith("Customer: "))  // Kontrollerer, om linjen indeholder en kunde.
                     {
+                        skipLines = false;  // Vi har mødt en ny kunde og stopper derfor
+                                            // med at springe den tidligere kundes linjer over.
                         string[] data = line.Split(";");
-                        string id = data[0].Replace("Customer: ", ""); // Opdeler linjen og fjerner "Customer: "
-                                                                       // så vi kun har kundens ID tilbage.
-                        if (int.TryParse(id, out int idNumber) && idNumber == customerID)// Kontrollerer om ID'et matcher kunden, der skal slettes.
-                        {                                                                // Hvis det matcher, springes linjen over,
-                            removed = true;                                              // så kunden ikke bliver gemt igen.
+                        string id = data[0].Replace("Customer: ", "");  // Fjerner "Customer: ", så vi kun har kundens ID.
+
+                        if (int.TryParse(id, out int idNumber) && idNumber == customerID)  // Konverterer ID til en int og kontrollerer,
+                                                                                           // om det matcher kunden, der skal slettes.
+                        {
+                            removed = true;
+                            skipLines = true; // Alle efterfølgende linjer springes over,
+                                              // inklusive kundens bicycles, repairs og agreements,
+                                              // indtil vi møder den næste kunde.
                             continue;
                         }
                     }
-                    remainingLines.Add(line); // Gemmer alle andre linjer, inklusive
-                                              // øvrige kunder, cykler og aftaler.
+                    if(!skipLines)  // Tilføjer kun linjen, hvis skipLines er false.
+                                    // Dermed beholdes alle andre kunder og deres tilhørende data.
+                    {
+                        remainingLines.Add(line); // Gemmer alle andre linjer, inklusive
+                                                  // øvrige kunder, cykler og aftaler.
+                    }
+
                 }
 
             }

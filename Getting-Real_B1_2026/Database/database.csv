@@ -1,4 +1,10 @@
 Customer: 1;Maja Jensen;22113344;maja@example.dk
+Bicycle: 0;sran;kran
+Repair: mran;Oprettet;25/11/2026 08.58.54
+Agreement: 1234;2026-11-25
+Bicycle: 0;kaj;Sej
+Repair: smaj;Oprettet;25/11/2026 08.51.22
+Agreement: 1234;01/01/0001 00.00.00
 Bicycle: 101;Trek;FX 2
 Repair: Bagbremsen skal justeres;Oprettet
 Agreement: 450;25-11-2026

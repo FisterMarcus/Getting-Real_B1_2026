@@ -19,8 +19,8 @@ namespace Getting_Real_B1_2026.Models
             set { agreedPickupDate = value; }
             get { return agreedPickupDate; }
         }
-
-        public Agreement(double agreedprice, DateTime agreedPickUpdate)
+        
+        public Agreement(double agreedprice, DateTime agreedPickupDate)
         {
             AgreedPrice = agreedprice;
             AgreedPickupDate = agreedPickupDate;
@@ -28,7 +28,7 @@ namespace Getting_Real_B1_2026.Models
 
         public override string ToString()
         {
-            return $"Agreement: {AgreedPrice};{AgreedPickupDate}";
+            return $"Agreement: {AgreedPrice};{AgreedPickupDate:yyyy-MM-dd}";
         }
     }
 }
