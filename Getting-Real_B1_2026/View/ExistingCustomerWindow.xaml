@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Getting_Real_B1_2026.View"
         mc:Ignorable="d"
-        Title="CustomerWindow" Height="450" Width="800">
+        Title="CustomerWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
     <Viewbox Stretch="Uniform">
         <Grid Width="800" Height="450">
             <Grid.ColumnDefinitions>
@@ -18,19 +19,29 @@
             </Grid.RowDefinitions>
 
             <Button x:Name="btnCreateCase" 
-                    Content="Vælg kunde" 
+                    Content="Valgte kunde" 
                     Click="btnSelectCustomer_Click"
-                    Style="{StaticResource RoundedButton}" 
                     HorizontalAlignment="Left"
                     VerticalAlignment="Bottom"
-                    Width="155" 
+                    Width="162" 
                     Height="39"
                     FontWeight="Bold" 
                     FontSize="18" 
                     FontFamily="Calibri" 
                     BorderBrush="Black"
                     Grid.Column="1" 
-                    Margin="320,0,0,31"/>
+                    Margin="313,0,0,31">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource RoundedButton}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedItem, ElementName=lbCustomers}" Value="{x:Null}">
+                                <Setter Property="Opacity" Value="0.45"/>
+                                <Setter Property="IsEnabled" Value="False"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
 
             <Button x:Name="btnBack" 
                     Content="Tilbage" 
@@ -46,7 +57,7 @@
                     FontFamily="Calibri" 
                     BorderBrush="Black" 
                     Grid.Column="1" 
-                    Margin="26,0,0,31"
+                    Margin="23,0,0,31"
                     />
 
             <Image x:Name="imVekto"

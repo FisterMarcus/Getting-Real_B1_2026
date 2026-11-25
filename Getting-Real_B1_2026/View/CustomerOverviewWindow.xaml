@@ -8,7 +8,7 @@
         WindowStartupLocation="CenterOwner" Background="White" FontFamily="Arial">
     <Window.Resources>
         <DataTemplate x:Key="CustomerCard">
-            <Grid Width="280" MinHeight="132" Background="Transparent">
+            <Grid Width="280" MinHeight="40" Background="Transparent">
                 <Canvas>
 
                     <Path Stroke="Black"
@@ -27,18 +27,18 @@
                            Text="{Binding PhoneNumber}"
                            d:Text="+45 97636746"/>
 
-                    <Path Stroke="Black"
-                      StrokeThickness="1.6"
-                      Data="M 15,35 V 105 M 15,56 H 32 M 15,91 H 32"/>
-
                 </Canvas>
 
-                <ItemsControl Margin="35,40,0,10"
+                <ItemsControl x:Name="CustomerBicycles" Margin="35,40,0,10"
                               ItemsSource="{Binding Bicycles}"
                               d:ItemsSource="{d:SampleData ItemCount=2}">
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <Canvas Width="200" Height="35">
+                                <Path Stroke="Black"
+                                      StrokeThickness="1.6"
+                                      Data="M -20,-5 V 30 M -20,16 H -3"/>
+
                                 <Path Stroke="Black"
                                       StrokeThickness="1.6"
                                       StrokeLineJoin="Round"
@@ -60,6 +60,11 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Bicycles.Count, FallbackValue=0, TargetNullValue=0}" Value="0">
+                    <Setter TargetName="CustomerBicycles" Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
         </DataTemplate>
     </Window.Resources>
 
@@ -178,6 +183,12 @@
                                         </ControlTemplate>
                                     </Setter.Value>
                                 </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Bicycles.Count, FallbackValue=0, TargetNullValue=0}" Value="0">
+                                        <Setter Property="IsEnabled" Value="False"/>
+                                        <Setter Property="IsSelected" Value="False"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
                             </Style>
                         </ListBox.ItemContainerStyle>
                     </ListBox>
