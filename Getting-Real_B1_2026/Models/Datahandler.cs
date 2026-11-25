@@ -93,6 +93,63 @@ namespace Getting_Real_B1_2026.Models
 
             return bicycles;
         }
+        public bool RemoveBicycle(int bicycleID)
+        {
+            List<string> remainingLines = new List<string>();
+            bool removed = false;
+            bool skipLines = false;
+
+            using (StreamReader reader = new StreamReader(fileName))
+            {
+                string? line;
+
+                while ((line = reader.ReadLine()) != null)
+                {
+                    // Hvis vi møder en ny kunde, stopper vi med at
+                    // springe linjer over, så næste kundes data beholdes.
+                    if (line.StartsWith("Customer: "))
+                    {
+                        skipLines = false;
+                    }
+
+                    // Hvis linjen i stedet indeholder en cykel,
+                    // undersøger vi, om det er cyklen, der skal slettes.
+                    else if (line.StartsWith("Bicycle: "))
+                    {
+                        string[] data = line.Split(";");
+                        string id = data[0].Replace("Bicycle: ", "");
+
+                        if (int.TryParse(id, out int idNumber)
+                            && idNumber == bicycleID)
+                        {
+                            removed = true;
+                            skipLines = true;
+                            continue;
+                        }
+
+                        // Hvis cyklens ID ikke matcher, har vi mødt
+                        // en anden cykel, som ikke skal slettes.
+                        // Derfor begynder vi at gemme linjer igen.
+                        else
+                        {
+                            skipLines = false;
+                        }
+                    }
+
+                    if (!skipLines)
+                    {
+                        remainingLines.Add(line);
+                    }
+                }
+            }
+
+            if (removed)
+            {
+                File.WriteAllLines(fileName, remainingLines);
+            }
+
+            return removed;
+        }
 
         public void SaveCustomer (Customer customer)
         {
