@@ -374,7 +374,7 @@ namespace Getting_Real_B1_2026.Models
                         string[] split = data[0].Split("Repair: ");
 
                         string workDescription = split[1];
-                        Enum.TryParse<RepairStatus>(data[2], out RepairStatus status);
+                        Enum.TryParse<RepairStatus>(data[1], out RepairStatus status);
 
                         repair = new Repair(workDescription, status);
                         continue;
