@@ -1,5 +1,5 @@
 using Getting_Real_B1_2026.Commands;
-using Getting_Real_B1_2026.Windows;
+using Getting_Real_B1_2026.View;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -11,7 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Getting_Real_B1_2026
+namespace Getting_Real_B1_2026.View
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

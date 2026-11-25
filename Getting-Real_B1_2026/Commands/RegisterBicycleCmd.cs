@@ -1,4 +1,4 @@
-using Getting_Real_B1_2026.Windows;
+using Getting_Real_B1_2026.View;
 using System;
 using System.Collections.Generic;
 using System.Text;

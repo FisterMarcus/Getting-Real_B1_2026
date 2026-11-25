@@ -14,8 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace Getting_Real_B1_2026.Windows
-{
+namespace Getting_Real_B1_2026.View;
     /// <summary>
     /// Interaction logic for Window1.xaml
     /// </summary>
@@ -51,4 +50,3 @@ namespace Getting_Real_B1_2026.Windows
             tbPhoneNumber.Text = selectedCustomer.PhoneNumber;
         }
     }
-}
