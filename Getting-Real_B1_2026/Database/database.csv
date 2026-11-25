@@ -1,14 +1,15 @@
 Customer: 1;Maja Jensen;22113344;maja@example.dk
-Bicycle: 0;UCL;Mikkel
-Repair: Unc master;Oprettet
-Agreement: 20000;25-11-2026 09:29:00
-Bicycle: 101;Trek;FX 2
-Repair: Bagbremsen skal justeres;Oprettet
-Agreement: 450;25-11-2026
-Bicycle: 102;Cube;Aim
-Repair: Skift kæder;Oprettet
-Agreement: 300;22-11-2026
-Customer: 2;Jonas Hansen;44556677;jonas@example.dk
-Bicycle: 103;Giant;Escape
-Repair: Skift kæde;Oprettet
-Agreement: 300;21-11-2026
+Bicycle: 1;UCL;Efe
+Repair: Ny løgte;Oprettet
+Agreement: 1000;25-11-2026 10:41:17
+Customer: 2;Solrej Jensen;22113344;maja@example.dk
+Bicycle: 5;UCL;Sine
+Repair: Ny saddel.;Oprettet
+Agreement: 2000;25-11-2026 10:50:39
+Bicycle: 2;UCL;Mikkel
+Repair: Ny kæde;Oprettet
+Agreement: 1000;25-11-2026 10:41:17
+Customer: 3;Tobias Jensen;22113344;maja@example.dk
+Bicycle: 4;UCL;August
+Repair: Død cykel!;Oprettet
+Agreement: 1000;25-11-2026 10:41:17

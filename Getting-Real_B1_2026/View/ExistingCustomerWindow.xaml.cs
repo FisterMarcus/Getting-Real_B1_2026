@@ -42,22 +42,5 @@ namespace Getting_Real_B1_2026.View
             window.Show();
             this.Close();
         }
-
-
-
-        private void tbDiagnose_TextChanged(object sender, TextChangedEventArgs e)
-        {
-
-        }
-
-        private void tbDiagnose_IsHitTestVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-
-        }
-
-        private void tbSearch_IsHitTestVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-        {
-
-        }
     }
 }

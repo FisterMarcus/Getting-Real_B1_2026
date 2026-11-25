@@ -22,10 +22,9 @@ namespace Getting_Real_B1_2026.Models.repo
             Bicycles = DataHandler.LoadBicycles();           
         }
 
-        public Bicycle Add(string brand, string model, Customer customer)
+        public Bicycle Add(int bicycleID,string brand, string model, Customer customer)
         {
-            // Bruger den nye constructor, som selv genererer ID.
-            Bicycle bicycle = new Bicycle(brand, model);
+            Bicycle bicycle = new Bicycle(bicycleID, brand, model);
 
             Bicycles.Add(bicycle);
             DataHandler.SaveBicycle(bicycle, customer);

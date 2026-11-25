@@ -86,7 +86,7 @@
             <Label x:Name="lPhoneNumber" Grid.Column="1" Content="Telefon nr:" HorizontalAlignment="Left" Margin="73,71,0,0" VerticalAlignment="Top"/>
             <Label x:Name="lModel" Grid.Column="1" Content="Model:" HorizontalAlignment="Left" Margin="73,148,0,0" VerticalAlignment="Top"/>
             <Label x:Name="lBrand" Grid.Column="1" Content="Mærke:" HorizontalAlignment="Left" Margin="74,181,0,0" VerticalAlignment="Top"/>
-            <Label x:Name="lDiagnose" Grid.Column="1" Content="Diagnose:" HorizontalAlignment="Left" Margin="60,0,0,0" VerticalAlignment="Center"/>
+            <Label x:Name="lDiagnose" Grid.Column="1" Content="Beskrivelse:" HorizontalAlignment="Left" Margin="60,0,0,0" VerticalAlignment="Center"/>
             <Rectangle x:Name="rDiagnose" Grid.Column="1" HorizontalAlignment="Left" Height="133" Margin="60,238,0,0" Stroke="Black" VerticalAlignment="Top" Width="382"/>
             <Rectangle HorizontalAlignment="Left" Height="153" Margin="261,40,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
             <Rectangle HorizontalAlignment="Left" Height="382" Margin="250,-84,0,0" Stroke="Black" VerticalAlignment="Top" Width="1" RenderTransformOrigin="0,0.5" Grid.Column="1">
