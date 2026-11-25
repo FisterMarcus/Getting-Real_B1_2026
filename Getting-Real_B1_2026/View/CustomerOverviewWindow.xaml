@@ -8,7 +8,7 @@
         WindowStartupLocation="CenterOwner" Background="White" FontFamily="Arial">
     <Window.Resources>
         <DataTemplate x:Key="CustomerCard">
-            <Grid x:Name="CustomerCardLayout" Width="280" MinHeight="132" Background="Transparent">
+            <Grid Width="280" MinHeight="40" Background="Transparent">
                 <Canvas>
 
                     <Path Stroke="Black"
@@ -62,7 +62,6 @@
             </Grid>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding Bicycles.Count, FallbackValue=0, TargetNullValue=0}" Value="0">
-                    <Setter TargetName="CustomerCardLayout" Property="MinHeight" Value="40"/>
                     <Setter TargetName="CustomerBicycles" Property="Visibility" Value="Collapsed"/>
                 </DataTrigger>
             </DataTemplate.Triggers>
