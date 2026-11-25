@@ -8,6 +8,8 @@ namespace Getting_Real_B1_2026.Models.repo
 {
     public class RepairRepository
     {
+        //Vi bruger slet ikke vores lister i alle vores repos, vi kunne måske få brugt customer og bicycle, men ser ikke en mening
+        //med lister i repair, og agreement
         private List<Repair> Repairs;
 
         private Datahandler DataHandler;
