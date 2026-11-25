@@ -24,33 +24,37 @@ namespace Getting_Real_B1_2026.View
             tbPhoneNumber.Text = customer.PhoneNumber;
             cbBicycles.ItemsSource = customer.Bicycles;
             cbBicycles.SelectedIndex = customer.Bicycles.Count > 0 ? 0 : -1;
-            
-            if (cbBicycles.SelectedItem is Bicycle bicycle)
-            {
-                Agreement agreement = DataHandler.GetAgreementByBicycle(bicycle);
-                if (agreement != null)
-                {
-                    tbPrice.Text = agreement.AgreedPrice.ToString();
-                    tbPickupDate.Text = agreement.AgreedPickupDate.ToString();
-                }
-            }
+
+            BicycleChange();
             
         }
 
-        private void BicycleSelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void BicycleChange()
         {
             if (cbBicycles.SelectedItem is Bicycle bicycle)
             {
                 tbBrand.Text = bicycle.Brand;
                 tbModel.Text = bicycle.Model;
                 Agreement agreement = DataHandler.GetAgreementByBicycle(bicycle);
-                if (agreement != null)
+                Repair repair = DataHandler.GetRepairByBicycle(bicycle);
+
+                cbStatus.ItemsSource = Enum.GetValues(typeof(RepairStatus));
+
+                if (agreement != null && repair != null)
                 {
                     tbPrice.Text = agreement.AgreedPrice.ToString();
                     tbPickupDate.Text = agreement.AgreedPickupDate.ToString();
+                    tbDiagnose.Text = repair.WorkDescription;
+
+                    cbStatus.SelectedIndex = (int)repair.Status;
                 }
 
             }
+        }
+
+        private void BicycleSelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            BicycleChange();
         }
     }
 }

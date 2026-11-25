@@ -54,11 +54,11 @@
                         </Style>
                     </Grid.Resources>
 
-                    <Label Content="Navn:" Margin="12,0,0,0"/>
+                    <Label Content="Navn:" Margin="0,0,12,0"/>
                     <TextBlock x:Name="tbCustomerName" Grid.Column="1"
                                FontSize="14" VerticalAlignment="Center"
                                d:Text="Mogens Efe Heningsen"/>
-                    <Label Grid.Row="1" Content="Telefon nr." Margin="12,0,0,0"/>
+                    <Label Grid.Row="1" Content="Telefon nr." Margin="0,0,12,0"/>
                     <TextBlock x:Name="tbPhoneNumber" Grid.Row="1" Grid.Column="1"
                                FontSize="10" VerticalAlignment="Center" d:Text="+45 97636746"/>
 
@@ -85,14 +85,14 @@
                     <TextBox x:Name="tbModel" Grid.Row="4" Grid.Column="1" BorderBrush="DimGray" BorderThickness="1"/>
                     <Label Grid.Row="5" Content="Pris DKK:" Target="{Binding ElementName=tbPrice}"/>
                     <TextBox x:Name="tbPrice" Grid.Row="5" Grid.Column="1" BorderBrush="DimGray" BorderThickness="1"/>
-                    <Label Grid.Row="6" Content="Pickup-dato:" Target="{Binding ElementName=tbPickupDate}"/>
+                    <Label Grid.Row="6" Content="Afhentning:" Target="{Binding ElementName=tbPickupDate}"/>
                     <TextBox x:Name="tbPickupDate" Grid.Row="6" Grid.Column="1" BorderBrush="DimGray" BorderThickness="1"/>
                     <Label Grid.Row="7" Content="Status:" Target="{Binding ElementName=cbStatus}"/>
                     <ComboBox x:Name="cbStatus" Grid.Row="7" Grid.Column="1 "
                               Width="167" Height="22" HorizontalAlignment="Left"
                               VerticalAlignment="Center" FontSize="10" BorderBrush="DimGray" BorderThickness="1"
                               d:ItemsSource="{d:SampleData ItemCount=3}" d:SelectedIndex="0"/>
-                    <Label Grid.Row="8" Content="Diagnose:" Target="{Binding ElementName=tbDiagnose}"/>
+                    <Label Grid.Row="8" Content="Beskrivelse:" Target="{Binding ElementName=tbDiagnose}"/>
                     
                     <TextBox x:Name="tbDiagnose" 
                              Grid.Row="9" 
@@ -106,9 +106,8 @@
                              TextWrapping="Wrap"
                              VerticalScrollBarVisibility="Auto" 
                              Padding="3" 
-                             d:Text="tbDiagnose"
-                             BorderBrush="DimGray" BorderThickness="1"
-                             />
+                             d:Text=""
+                             BorderBrush="DimGray" BorderThickness="1"/>
                 </Grid>
             </Border>
 
