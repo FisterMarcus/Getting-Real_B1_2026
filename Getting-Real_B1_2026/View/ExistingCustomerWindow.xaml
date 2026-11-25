@@ -5,7 +5,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Getting_Real_B1_2026.View"
         mc:Ignorable="d"
-        Title="CustomerWindow" Height="450" Width="800">
+        Title="CustomerWindow" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
     <Viewbox Stretch="Uniform">
         <Grid Width="800" Height="450">
             <Grid.ColumnDefinitions>

@@ -8,7 +8,7 @@
         WindowStartupLocation="CenterOwner" Background="White" FontFamily="Arial">
     <Window.Resources>
         <DataTemplate x:Key="CustomerCard">
-            <Grid Width="280" MinHeight="132" Background="Transparent">
+            <Grid x:Name="CustomerCardLayout" Width="280" MinHeight="132" Background="Transparent">
                 <Canvas>
 
                     <Path Stroke="Black"
@@ -29,7 +29,7 @@
 
                 </Canvas>
 
-                <ItemsControl Margin="35,40,0,10"
+                <ItemsControl x:Name="CustomerBicycles" Margin="35,40,0,10"
                               ItemsSource="{Binding Bicycles}"
                               d:ItemsSource="{d:SampleData ItemCount=2}">
                     <ItemsControl.ItemTemplate>
@@ -60,6 +60,12 @@
                     </ItemsControl.ItemTemplate>
                 </ItemsControl>
             </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Bicycles.Count, FallbackValue=0, TargetNullValue=0}" Value="0">
+                    <Setter TargetName="CustomerCardLayout" Property="MinHeight" Value="40"/>
+                    <Setter TargetName="CustomerBicycles" Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
         </DataTemplate>
     </Window.Resources>
 
