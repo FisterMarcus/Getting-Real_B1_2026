@@ -35,7 +35,7 @@ namespace Getting_Real_B1_2026.Models.repo
         public void Remove(Bicycle bicycle)
         {
             Bicycles.Remove(bicycle);
-            //DataHandler.RemoveBicycle(bicycle);
+            DataHandler.RemoveBicycle(bicycle.BicycleID);
         }
 
         public List<Bicycle> GetAll()

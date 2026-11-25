@@ -1,16 +1,33 @@
 using Getting_Real_B1_2026.Commands;
+using Getting_Real_B1_2026.Models;
+using Getting_Real_B1_2026.Models.repo;
 using System.Windows;
 using System.Windows.Controls;
-using Getting_Real_B1_2026.Models;
 using System.Windows.Input;
 
 namespace Getting_Real_B1_2026.View
 {
     public partial class BicycleInfoWindow : Window
     {
+        public Customer SelectedCustomer;
+        private Datahandler _dataHandler;
+        public Datahandler DataHandler
+        {
+            get { return _dataHandler; }
+        }
 
-        private Datahandler DataHandler;
+        private Controller _controller;
+        public Controller Controller
+        {
+            get { return _controller; }
+        }
+        private readonly AgreementRepository _agreementRepository;
+        private readonly BicycleRespository _bicycleRepository;
+        private readonly CustomerRepository _customerRepository;
+        private readonly RepairRepository _repairRepository;
+
         public ICommand BackCmd { get; } = new BackCmd();
+        public ICommand UpdateCaseCmd { get; } = new UpdateCaseCmd();
         public BicycleInfoWindow()
         {
             InitializeComponent();
@@ -19,7 +36,14 @@ namespace Getting_Real_B1_2026.View
 
         public BicycleInfoWindow(Customer customer) : this()
         {
-            DataHandler = new Datahandler();
+            _dataHandler = new Datahandler();
+            _agreementRepository = new AgreementRepository();
+            _bicycleRepository = new BicycleRespository();
+            _customerRepository = new CustomerRepository();
+            _repairRepository = new RepairRepository();
+
+            _controller = new Controller(_agreementRepository, _bicycleRepository, _customerRepository, _repairRepository);
+            SelectedCustomer = customer;
             tbCustomerName.Text = customer.Name;
             tbPhoneNumber.Text = customer.PhoneNumber;
             cbBicycles.ItemsSource = customer.Bicycles;
@@ -35,8 +59,8 @@ namespace Getting_Real_B1_2026.View
             {
                 tbBrand.Text = bicycle.Brand;
                 tbModel.Text = bicycle.Model;
-                Agreement agreement = DataHandler.GetAgreementByBicycle(bicycle);
-                Repair repair = DataHandler.GetRepairByBicycle(bicycle);
+                Agreement? agreement = DataHandler.GetAgreementByBicycle(bicycle);
+                Repair? repair = DataHandler.GetRepairByBicycle(bicycle);
 
                 cbStatus.ItemsSource = Enum.GetValues(typeof(RepairStatus));
 

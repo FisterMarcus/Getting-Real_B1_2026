@@ -34,8 +34,17 @@ namespace Getting_Real_B1_2026.Commands
             }
             
             Bicycle bicycle = vm.Controller.RegisterBicycle(brand, model, vm._selectedCustomer);
-            vm.Controller.RegisterRepair(workDescription, bicycle); //Regner med at vi kan save repair ud fra bicycle id
-            vm.Controller.RegisterAgreement(price, bicycle);
+
+            Repair repair = new Repair(workDescription);
+
+            vm.Controller.RegisterRepair(repair, bicycle); //Regner med at vi kan save repair ud fra bicycle id
+
+            DateTime agreedPickupDate = DateTime.Now;
+            agreedPickupDate.AddDays(7);
+            Agreement agreement = new Agreement(price, agreedPickupDate);
+            
+            
+            vm.Controller.RegisterAgreement(agreement, bicycle);
 
 
 
