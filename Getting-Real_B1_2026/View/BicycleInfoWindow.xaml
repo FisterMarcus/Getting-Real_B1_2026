@@ -127,7 +127,7 @@
                     FontWeight="Bold"/>
 
             <Button x:Name="btnUpdateCase"
-                    Command="{Binding NextWindowCmd}"
+                    Command="{Binding UpdateCaseCmd }"
                     CommandParameter="{Binding}"
                     Content="Opdatér Sag" 
                     Style="{StaticResource RoundedButton}" 

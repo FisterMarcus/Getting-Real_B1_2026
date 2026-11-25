@@ -12,6 +12,11 @@ namespace Getting_Real_B1_2026.Models
         private readonly CustomerRepository _customerRepository;
         private readonly RepairRepository _repairRepository;
 
+        public AgreementRepository AgreementRepository { get { return _agreementRepository; } }
+        public BicycleRespository BicycleRespository { get { return _bicycleRepository; } }
+        public CustomerRepository CustomerRepository { get { return _customerRepository; } }
+        public RepairRepository RepairRepository { get { return _repairRepository; } }
+
         // vi har skrevet vores private fields, som _camelCase
         // Så vi ikke behøver at bruge this. foran
         public Controller(
@@ -44,17 +49,15 @@ namespace Getting_Real_B1_2026.Models
             return bicycle;
         }
 
-        public void RegisterAgreement(double agreedPrice, Bicycle bicycle)
+        public void RegisterAgreement(Agreement agreement, Bicycle bicycle)
         {
-            DateTime agreedPickupDate = DateTime.Now;
-            agreedPickupDate.AddDays(7);
-
-            _agreementRepository.Add(bicycle, agreedPrice, agreedPickupDate);
+            _agreementRepository.Add(bicycle, agreement);
         }
 
-        public void RegisterRepair(string WorkDescription, Bicycle bicycle)
+        public void RegisterRepair(Repair repair, Bicycle bicycle)
         {
-            _repairRepository.Add(WorkDescription, bicycle);
+            _repairRepository.Add(repair, bicycle);
+
         }
 
 
