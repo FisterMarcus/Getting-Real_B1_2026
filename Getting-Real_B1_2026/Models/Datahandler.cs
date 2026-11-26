@@ -151,11 +151,31 @@ namespace Getting_Real_B1_2026.Models
             return removed;
         }
 
-        public void SaveCustomer (Customer customer)
+        public void SaveCustomer(Customer customer)
         {
-            using (StreamWriter writer = new StreamWriter(fileName, true)) // true betyder, at nye data tilføjes til slutningen af filen.
-                                                                           // Det sikrer, at vi kan gemme én kunde ad gangen,
-                                                                           // uden at overskrive de kunder, der allerede er gemt. cykler.
+            // Kontrollerer, om kunden er null.
+            if (customer == null)
+            {
+                throw new ArgumentNullException(nameof(customer));
+            }
+
+            // Kontrollerer, om kundens ID allerede findes i databasen.
+            using (StreamReader reader = new StreamReader(fileName))
+            {
+                string? line;
+
+                while ((line = reader.ReadLine()) != null)
+                {
+                    if (line.StartsWith($"Customer: {customer.CustomerID};"))
+                    {
+                        throw new InvalidOperationException(
+                            "Customer already exists in database.");
+                    }
+                }
+            }
+
+            // Gemmer kunden i slutningen af databasen.
+            using (StreamWriter writer = new StreamWriter(fileName, true))
             {
                 writer.WriteLine(customer.ToString());
             }
