@@ -40,7 +40,7 @@ namespace Getting_Real_B1_2026.Commands
             vm.Controller.RegisterRepair(repair, bicycle); //Regner med at vi kan save repair ud fra bicycle id
 
             DateTime agreedPickupDate = DateTime.Now;
-            agreedPickupDate.AddDays(7);
+            agreedPickupDate = agreedPickupDate.AddDays(7);
             Agreement agreement = new Agreement(price, agreedPickupDate);
             
             
