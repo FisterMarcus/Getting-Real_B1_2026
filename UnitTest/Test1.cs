@@ -4,6 +4,7 @@ using Getting_Real_B1_2026.Models.repo;
 namespace UnitTest
 {
     [TestClass]
+    [DoNotParallelize]
     public class TestDataHandler
     {
         private Datahandler _datahandler;
@@ -23,7 +24,7 @@ namespace UnitTest
             _bicycleRepository = new BicycleRespository();
             _customerRepository = new CustomerRepository();
             _repairRepository = new RepairRepository();
-            _datahandler = new Datahandler("UnitDB.csv");
+            _datahandler = new Datahandler();
 
             Controller = new Controller(_agreementRepository, _bicycleRepository, _customerRepository, _repairRepository);
         }
@@ -31,7 +32,7 @@ namespace UnitTest
         public void Cleanup()
         {
             //Ryder op efter hver test
-            if (File.Exists(_datahandler.FileName))
+            if (_datahandler != null && File.Exists(_datahandler.FileName))
             {
                 File.Delete(_datahandler.FileName);
             }
@@ -41,10 +42,10 @@ namespace UnitTest
         public void TestSaveBicycle_SavesToRepoAndCustomerInCsv()
         {
             //ARRANGE
-            Customer customer = new Customer(3, "Tobias Jensen", "22113344", "maja @example.dk");
-            _datahandler.SaveCustomer(customer);
+            Customer customer = new Customer(1, "Tobias Jensen", "22113344", "maja @example.dk");
 
             //ACT
+            _datahandler.SaveCustomer(customer);
             Bicycle createdBicycle = Controller.RegisterBicycle("Kildemoes", "RTX 2090", customer);
             Bicycle? savedInRepoBicycle = Controller.BicycleRespository.Get(createdBicycle.BicycleID);
             List<Customer> loadedCustomers = _datahandler.LoadCustomers();
@@ -65,11 +66,14 @@ namespace UnitTest
             Assert.AreEqual(1, loadedCustomers.Count);
         }
 
+        [TestMethod]
         public void TestSaveRepairAndAgreementInCSV()
         {
-            Customer customer = new Customer(3, "Tobias Jensen", "22113344", "maja @example.dk");
-            _datahandler.SaveCustomer(customer);
+            //ARRANGE
+            Customer customer = new Customer(1, "Tobias Jensen", "22113344", "maja @example.dk");
 
+            //ACT
+            _datahandler.SaveCustomer(customer);
             Bicycle bicycle = Controller.RegisterBicycle("Kildemoes", "RTX 2090", customer);
 
             Repair repair = new Repair("Ny bremse.");
@@ -81,8 +85,9 @@ namespace UnitTest
             Repair? savedInCsvRepair = _datahandler.GetRepairByBicycle(bicycle!);
             Agreement? savedInCsvAgreement = _datahandler.GetAgreementByBicycle(bicycle!);
 
-            Assert.AreEqual(repair, savedInCsvRepair);
-            Assert.AreEqual(agreement, savedInCsvAgreement);
+            //ASSERT
+            Assert.AreEqual(repair.ToString(), savedInCsvRepair.ToString());
+            Assert.AreEqual(agreement.ToString(), savedInCsvAgreement.ToString());
         }
     }
 }
