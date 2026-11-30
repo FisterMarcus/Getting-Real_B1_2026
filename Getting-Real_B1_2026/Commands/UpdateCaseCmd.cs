@@ -27,7 +27,7 @@ namespace Getting_Real_B1_2026.Commands
             }
             
             NextWindowCmd.Execute(parameter);
-            Customer customer = cw.SelectedCustomer;
+            Customer? customer = cw.SelectedCustomer;
             if (cw.cbBicycles.SelectedItem is Bicycle bicycle)
             {
                 Datahandler dataHandler = cw.DataHandler;
@@ -37,7 +37,7 @@ namespace Getting_Real_B1_2026.Commands
 
                 controller.BicycleRespository.Remove(bicycle);
 
-                if (status != RepairStatus.Afhentet)
+                if (status != RepairStatus.Afhentet && customer != null)
                 {
                     Bicycle newBicycle = controller.RegisterBicycle(cw.tbBrand.Text, cw.tbModel.Text, customer);
                     Repair newRepair = new Repair(cw.tbDiagnose.Text, status);
