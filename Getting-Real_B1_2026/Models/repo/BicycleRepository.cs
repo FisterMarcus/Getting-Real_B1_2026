@@ -8,7 +8,7 @@ namespace Getting_Real_B1_2026.Models.repo
     {
         private List<Bicycle> Bicycles;
 
-        private Datahandler DataHandler;
+        private Datahandler? DataHandler;
 
         public BicycleRespository()
         {
@@ -27,7 +27,7 @@ namespace Getting_Real_B1_2026.Models.repo
             Bicycle bicycle = new Bicycle(bicycleID, brand, model);
 
             Bicycles.Add(bicycle);
-            DataHandler.SaveBicycle(bicycle, customer);
+            DataHandler?.SaveBicycle(bicycle, customer);
 
             return bicycle;
         }
@@ -35,7 +35,7 @@ namespace Getting_Real_B1_2026.Models.repo
         public void Remove(Bicycle bicycle)
         {
             Bicycles.Remove(bicycle);
-            DataHandler.RemoveBicycle(bicycle.BicycleID);
+            DataHandler?.RemoveBicycle(bicycle.BicycleID);
         }
 
         public List<Bicycle> GetAll()

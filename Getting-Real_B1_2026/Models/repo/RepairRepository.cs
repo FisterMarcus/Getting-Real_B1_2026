@@ -10,7 +10,7 @@ namespace Getting_Real_B1_2026.Models.repo
     {
         //Vi bruger slet ikke vores lister i alle vores repos, vi kunne måske få brugt customer og bicycle, men ser ikke en mening
         //med lister i repair, og agreement
-        private Datahandler DataHandler;
+        private Datahandler? DataHandler;
         public RepairRepository()
         {
             InitializeRepository();
@@ -24,7 +24,7 @@ namespace Getting_Real_B1_2026.Models.repo
 
         public void Add(Repair repair, Bicycle bicycle)
         {
-            DataHandler.SaveRepair(repair, bicycle);
+            DataHandler?.SaveRepair(repair, bicycle);
 
         }
     }

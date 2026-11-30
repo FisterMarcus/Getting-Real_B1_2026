@@ -1,5 +1,11 @@
 Customer: 1;Maja Jensen;22113344;maja@example.dk
+Bicycle: 7;Syv;Seks
+Repair: Ikke nok 67;Oprettet
+Agreement: 41324;07-12-2026 09:23:12
 Customer: 2;Solrej Jensen;22113344;maja@example.dk
+Bicycle: 6;Syv;Seks
+Repair: ;Oprettet
+Agreement: 60000000700000;07-12-2026 09:22:38
 Bicycle: 5;UCL;Sine
 Repair: Ny saddel.;Oprettet
 Agreement: 2000;25-11-2026 10:50:39
