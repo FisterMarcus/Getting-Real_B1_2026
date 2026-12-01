@@ -22,7 +22,7 @@ namespace Getting_Real_B1_2026.View
     {
         public ICommand NextWindowCmd { get; } = new NextWindowCmd();
         public ICommand BackCmd { get; } = new BackCmd();
-        private string SearchText { get; set; } 
+        private string? SearchText { get; set; } 
         public ExistingCustomerWindow()
         {
             InitializeComponent();

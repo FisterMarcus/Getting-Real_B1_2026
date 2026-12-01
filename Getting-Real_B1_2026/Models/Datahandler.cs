@@ -68,7 +68,7 @@ namespace Getting_Real_B1_2026.Models
 
             using (StreamReader reader = new StreamReader(fileName, true))
             {
-                string line;
+                string? line;
                 while ((line = reader.ReadLine()) != null)
                 {
                     if (line == string.Empty)
@@ -188,7 +188,7 @@ namespace Getting_Real_B1_2026.Models
             Customer? currentCustomer = null;
             using (StreamReader reader = new StreamReader(fileName))
             {
-                string line;
+                string? line;
                 while ((line = reader.ReadLine()) != null)
                 {
                     if (line == string.Empty)
@@ -357,7 +357,7 @@ namespace Getting_Real_B1_2026.Models
             List<Agreement> agreements = new List<Agreement>();
             using (StreamReader reader = new StreamReader(fileName))
             {
-                string line;
+                string? line;
                 while ((line = reader.ReadLine()) != null)
                 {
                     if (line == string.Empty)
@@ -385,10 +385,10 @@ namespace Getting_Real_B1_2026.Models
             bool bicycleFound = false;
             bool repairFound = false;
 
-            Agreement agreement = null;
+            Agreement? agreement = null;
             using (StreamReader reader = new StreamReader(fileName))
             {
-                string line;
+                string? line;
                 while ((line = reader.ReadLine()) != null)
                 {
                     if (line == string.Empty)
@@ -436,7 +436,7 @@ namespace Getting_Real_B1_2026.Models
             Repair? repair = null;
             using (StreamReader reader = new StreamReader(fileName))
             {
-                string line;
+                string? line;
                 while ((line = reader.ReadLine()) != null)
                 {
                     if (line == string.Empty)

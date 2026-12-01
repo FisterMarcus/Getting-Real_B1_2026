@@ -6,7 +6,7 @@ namespace Getting_Real_B1_2026.Models.repo
 {
     public class AgreementRepository
     {
-        private Datahandler DataHandler;
+        private Datahandler? DataHandler;
 
         public AgreementRepository()
         {
@@ -20,7 +20,7 @@ namespace Getting_Real_B1_2026.Models.repo
 
         public Agreement Add(Bicycle bicycle, Agreement agreement)
         {
-            DataHandler.SaveAgreement(bicycle, agreement);
+            DataHandler?.SaveAgreement(bicycle, agreement);
             return agreement;
         }
 

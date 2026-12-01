@@ -9,7 +9,7 @@ namespace Getting_Real_B1_2026.View
 {
     public partial class BicycleInfoWindow : Window
     {
-        public Customer SelectedCustomer;
+        public Customer? SelectedCustomer;
         private Datahandler _dataHandler;
         public Datahandler DataHandler
         {
@@ -28,14 +28,12 @@ namespace Getting_Real_B1_2026.View
 
         public ICommand BackCmd { get; } = new BackCmd();
         public ICommand UpdateCaseCmd { get; } = new UpdateCaseCmd();
-        public BicycleInfoWindow()
+
+
+        public BicycleInfoWindow(Customer customer)
         {
             InitializeComponent();
             DataContext = this;
-        }
-
-        public BicycleInfoWindow(Customer customer) : this()
-        {
             _dataHandler = new Datahandler();
             _agreementRepository = new AgreementRepository();
             _bicycleRepository = new BicycleRespository();
