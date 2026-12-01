@@ -1,7 +1,7 @@
 using Getting_Real_B1_2026.Commands;
 using System.Windows;
 using Getting_Real_B1_2026.Models;
-using Getting_Real_B1_2026.Views;
+using Getting_Real_B1_2026.ViewModel;
 using System.Windows.Controls;
 using System.Windows.Input;
 

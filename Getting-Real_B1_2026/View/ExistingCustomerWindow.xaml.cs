@@ -1,6 +1,6 @@
 using Getting_Real_B1_2026.Commands;
 using Getting_Real_B1_2026.Models;
-using Getting_Real_B1_2026.Views;
+using Getting_Real_B1_2026.ViewModel;
 using System;
 using System.Collections.Generic;
 using System.Text;
