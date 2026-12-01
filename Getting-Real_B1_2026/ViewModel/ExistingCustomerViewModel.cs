@@ -5,7 +5,7 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Data;
 
-namespace Getting_Real_B1_2026.Views
+namespace Getting_Real_B1_2026.ViewModel
 {
     public class ExistingCustomerViewModel : INotifyPropertyChanged
     {
