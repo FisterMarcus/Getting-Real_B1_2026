@@ -42,9 +42,7 @@ namespace Getting_Real_B1_2026.Models
                 tempBicycle = _bicycleRepository.Get(bicycleID);
             }
 
-            _bicycleRepository.Add(bicycleID, brand, model, customer);
-
-            Bicycle bicycle = new Bicycle(bicycleID, brand, model);
+            Bicycle bicycle = _bicycleRepository.Add(bicycleID, brand, model, customer);
 
             return bicycle;
         }
