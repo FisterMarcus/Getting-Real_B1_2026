@@ -13,7 +13,7 @@ namespace Getting_Real_B1_2026.Models
             get { return agreedPrice; }
         }
 
-        private DateTime agreedPickupDate;
+        private DateTime agreedPickupDate; // Indkapsling, kontroller adgang til dataen
         public DateTime AgreedPickupDate
         {
             set { agreedPickupDate = value; }
