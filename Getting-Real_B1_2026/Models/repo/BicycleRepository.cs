@@ -6,47 +6,42 @@ namespace Getting_Real_B1_2026.Models.repo
 {
     public class BicycleRespository
     {
-        private List<Bicycle> Bicycles;
+        private List<Bicycle> bicycles;
 
-        private Datahandler? DataHandler;
+        private Datahandler? _dataHandler;
 
         public BicycleRespository()
         {
-            Bicycles = new List<Bicycle>();
-            InitializeRepository();
-        }
-
-        private void InitializeRepository()
-        {
-            DataHandler = new Datahandler();
-            Bicycles = DataHandler.LoadBicycles();           
+            bicycles = new List<Bicycle>();
+            _dataHandler = new Datahandler();
+            bicycles = _dataHandler.LoadBicycles(); // Vi fylder listen bicycles op med de cykler vi har i vores database.
         }
 
         public Bicycle Add(int bicycleID,string brand, string model, Customer customer)
         {
             Bicycle bicycle = new Bicycle(bicycleID, brand, model);
 
-            Bicycles.Add(bicycle);
-            DataHandler?.SaveBicycle(bicycle, customer);
+            bicycles.Add(bicycle);
+            _dataHandler?.SaveBicycle(bicycle, customer);
 
             return bicycle;
         }
 
         public void Remove(Bicycle bicycle)
         {
-            Bicycles.Remove(bicycle);
-            DataHandler?.RemoveBicycle(bicycle.BicycleID);
+            bicycles.Remove(bicycle);
+            _dataHandler?.RemoveBicycle(bicycle.BicycleID);
         }
 
         public List<Bicycle> GetAll()
         {
-            return Bicycles;
+            return bicycles;
         }
 
         public Bicycle? Get(int bicycleID)
         {
-
-            foreach (Bicycle b in Bicycles)
+            // Vi kigger listen bicycles igennem for at finde en bestemt cykle ud fra et bestemt bicycleID
+            foreach (Bicycle b in bicycles)
             {
                 if (b.BicycleID == bicycleID)
                 {

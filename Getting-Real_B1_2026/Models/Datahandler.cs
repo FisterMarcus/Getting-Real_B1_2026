@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection.Metadata.Ecma335;
 using System.Text;
+using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Navigation;
@@ -17,7 +18,6 @@ namespace Getting_Real_B1_2026.Models
             get { return fileName; }
         }
 
-        // Vi mangler at lave en RemoveBicycle
         public Datahandler(string fileName = "database.csv")
         {
             string databaseDirectory = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "Database"));
@@ -31,7 +31,6 @@ namespace Getting_Real_B1_2026.Models
             }
         }
 
-        //Ikke testet endnu
         public void SaveBicycle(Bicycle bicycle, Customer customer)
         {
             List<string> lines = new List<string>();
@@ -44,7 +43,7 @@ namespace Getting_Real_B1_2026.Models
                 {
                     lines.Add(line);
 
-                    if (!customerFound && line.StartsWith($"Customer: {customer.CustomerID};", StringComparison.Ordinal))
+                    if (!customerFound && line.StartsWith($"Customer: {customer.CustomerID};"))
                     {
                         lines.Add(bicycle.ToString()); //Vi tilføjer linjen lige efter customer
                         customerFound = true;
@@ -54,7 +53,8 @@ namespace Getting_Real_B1_2026.Models
 
             if (!customerFound)
             {
-                throw new InvalidOperationException($"Customer {customer.CustomerID} was not found in the database file.");
+                MessageBox.Show($"Kunden {customer.CustomerID} findes ikke i database filen.");
+                return;
             }
 
             File.WriteAllLines(fileName, lines); //Tilføjer alle linjer igen med vores linje indsat
@@ -66,7 +66,7 @@ namespace Getting_Real_B1_2026.Models
         {
             List<Bicycle> bicycles = new List<Bicycle>();
 
-            using (StreamReader reader = new StreamReader(fileName, true))
+            using (StreamReader reader = new StreamReader(fileName)) 
             {
                 string? line;
                 while ((line = reader.ReadLine()) != null)
@@ -93,7 +93,8 @@ namespace Getting_Real_B1_2026.Models
 
             return bicycles;
         }
-        public bool RemoveBicycle(int bicycleID)
+
+        public void RemoveBicycle(int bicycleID)
         {
             List<string> remainingLines = new List<string>();
             bool removed = false;
@@ -146,9 +147,8 @@ namespace Getting_Real_B1_2026.Models
             if (removed)
             {
                 File.WriteAllLines(fileName, remainingLines);
+                return;
             }
-
-            return removed;
         }
 
         public void SaveCustomer(Customer customer)
@@ -168,8 +168,8 @@ namespace Getting_Real_B1_2026.Models
                 {
                     if (line.StartsWith($"Customer: {customer.CustomerID};"))
                     {
-                        throw new InvalidOperationException(
-                            "Customer already exists in database.");
+                        MessageBox.Show("Kunden findes allerede i systemet.");
+                        return;
                     }
                 }
             }
@@ -209,7 +209,7 @@ namespace Getting_Real_B1_2026.Models
                         customers.Add(customer);
                         currentCustomer = customer;
                     }
-                    else if (data[0].StartsWith("Bicycle: ", StringComparison.Ordinal) && currentCustomer != null)
+                    else if (data[0].StartsWith("Bicycle: ") && currentCustomer != null)
                     {
                         // Cykler tilhører den senest indlæste kunde i CSV-filen.
                         int.TryParse(data[0].Substring("Bicycle: ".Length), out int bicycleID);
@@ -220,8 +220,8 @@ namespace Getting_Real_B1_2026.Models
             return customers;
         }
 
-        //Ikke testet
-        public bool RemoveCustomer(int customerID)
+        // Teori, vi har ikke lavet til at man kan remove en customer.
+        /*public bool RemoveCustomer(int customerID)
         {
             List<string> remainingLines = new List<string>();
             bool removed = false;  // Holder styr på, om kunden er blevet fundet og slettet.
@@ -265,8 +265,7 @@ namespace Getting_Real_B1_2026.Models
             return removed;  // Overskriver filen med de resterende linjer,
                              // hvis kunden er blevet fundet.
                              // Returnerer om kunden blev slettet.
-        }
-
+        }*/
 
         public void SaveRepair(Repair repair, Bicycle bicycle)
         {
@@ -292,8 +291,8 @@ namespace Getting_Real_B1_2026.Models
 
             if (!bicycleFound)
             {
-                throw new InvalidOperationException(
-                    $"Bicycle {bicycle.BicycleID} was not found in the database.");
+                MessageBox.Show($"Cycklen {bicycle.BicycleID} findes ikke i database filen.");
+                return;
             }
 
             File.WriteAllLines(fileName, lines);
@@ -343,11 +342,13 @@ namespace Getting_Real_B1_2026.Models
 
             if (!bicycleFound)
             {
-                throw new InvalidOperationException("Bicycle was not found in database.");
+                MessageBox.Show($"Cycklen {bicycle.BicycleID} findes ikke i database filen.");
+                return;
             }
             if (!repairFound)
             {
-                throw new InvalidOperationException("Repair was not found in database.");
+                MessageBox.Show($"Reparationen findes ikke i database filen.");
+                return;
             }
             File.WriteAllLines(fileName, Lines);
         }

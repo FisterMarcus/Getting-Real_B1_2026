@@ -50,15 +50,13 @@ namespace Getting_Real_B1_2026.ViewModel
             {
                 return true;
             }
-
+            //StringComparison.OrdinalIgnoreCase gør at ikke tjekker efter om man skriver det med småt eller størt.
             bool nameMatches = customer.Name?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true;
-            bool phoneNumberMatches = customer.PhoneNumber?.Contains(SearchText, StringComparison.OrdinalIgnoreCase) == true;
+            bool phoneNumberMatches = customer.PhoneNumber?.Contains(SearchText) == true;
 
             return nameMatches || phoneNumberMatches; //Hvis enten Name eller PhoneNumber matcher så retuner vi true til filteret
         }
-
         public event PropertyChangedEventHandler? PropertyChanged;
-
         private void OnPropertyChanged([CallerMemberName] string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

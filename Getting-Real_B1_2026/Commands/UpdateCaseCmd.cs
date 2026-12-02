@@ -14,28 +14,30 @@ namespace Getting_Real_B1_2026.Commands
         public ICommand NextWindowCmd { get; } = new NextWindowCmd();
         public event EventHandler? CanExecuteChanged;
 
-        public bool CanExecute(object? parameter)
+        // Vi tjekker om knappen skal kunne bruges, hvis den returner false, så kommer man ikke ned til execute
+        public bool CanExecute(object? parameter) // Forstil dig at parameter er vinduet i koden
         {
+            // Vi burde indefor at vi tester om der står noget i felterne for at man kan execute
             return true;
         }
 
         public void Execute(object? parameter)
         {
-            if (parameter is not BicycleInfoWindow cw)
+            if (parameter is not BicycleInfoWindow cw) // Pattern matching
             {
                 return;
             }
             
-            NextWindowCmd.Execute(parameter);
             Customer? customer = cw.SelectedCustomer;
             if (cw.cbBicycles.SelectedItem is Bicycle bicycle)
             {
                 Datahandler dataHandler = cw.DataHandler;
-
                 Controller controller = cw.Controller;
+
                 Enum.TryParse<RepairStatus>(cw.cbStatus.SelectedItem.ToString(), out RepairStatus status);
 
                 controller.BicycleRespository.Remove(bicycle);
+                NextWindowCmd.Execute(parameter);
 
                 if (status != RepairStatus.Afhentet && customer != null)
                 {

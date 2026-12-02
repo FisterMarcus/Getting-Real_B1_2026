@@ -27,9 +27,9 @@ namespace Getting_Real_B1_2026.Commands
             // Hvis vinduestypen ikke er understøttet, returnerer switchen null.
             Window? newWindow = currentWindow switch
             {
-                MainWindow => new CustomerOverviewWindow(),
+                MainWindow => new CustomerOverviewWindow(), // lige under bruger vi pattern matching til at teste om vores selectedItem er en customer
                 CustomerOverviewWindow overview when overview.Cards.SelectedItem is Models.Customer customer  //Tjekker om man har skrevet noget, før den går videre
-                    => new BicycleInfoWindow(customer),
+                    => new BicycleInfoWindow(customer), // Man kommer over til bicycleInfoWindow på kunden ved at vi har brugt pattern matching til at få kunden.
                 CustomerWindow => new ExistingCustomerWindow(),     //Man kommer ind i custommerWindow via RegisterBicycleCmd-filen
                 BicycleInfoWindow => new MainWindow(),
                 _ => null

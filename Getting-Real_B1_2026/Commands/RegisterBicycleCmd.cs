@@ -19,11 +19,9 @@ namespace Getting_Real_B1_2026.Commands
         {
             if (parameter is MainWindow vm)
             {
-
                 CustomerWindow window = new CustomerWindow(); //Opretter en instans af objektet
                 window.Show(); //Vis det nye vindue
                 vm.Close(); //Lukker det nuværende vindue
-
             }
         }
     }
