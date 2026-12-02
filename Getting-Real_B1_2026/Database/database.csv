@@ -10,6 +10,9 @@ Bicycle: 2;UCL;Mikkel
 Repair: Ny kæde;Oprettet
 Agreement: 1000;25-11-2026 10:41:17
 Customer: 3;Tobias Jensen;42113344;maja@example.dk
-Bicycle: 4;UCL;August
+Bicycle: 8;Frodo;Lego
+Repair: ;Oprettet
+Agreement: 454,5;09-12-2026 20:29:27
+Bicycle: 6;UCL;August
 Repair: Død cykel!;Oprettet
 Agreement: 1000;25-11-2026 10:41:17

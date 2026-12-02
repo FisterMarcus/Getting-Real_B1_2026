@@ -1,9 +1,6 @@
 ﻿using Getting_Real_B1_2026.Models;
 using Getting_Real_B1_2026.View;
 using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Text;
 using System.Windows;
 using System.Windows.Input;
 
@@ -14,48 +11,56 @@ namespace Getting_Real_B1_2026.Commands
         public ICommand NextWindowCmd { get; } = new NextWindowCmd();
         public event EventHandler? CanExecuteChanged;
 
-        // Vi tjekker om knappen skal kunne bruges, hvis den returner false, så kommer man ikke ned til execute
-        public bool CanExecute(object? parameter) // Forstil dig at parameter er vinduet i koden
+        public bool CanExecute(object? parameter)
         {
-            // Vi burde indefor at vi tester om der står noget i felterne for at man kan execute
             return true;
         }
 
         public void Execute(object? parameter)
         {
-            if (parameter is not BicycleInfoWindow cw) // Pattern matching
+            if (parameter is not BicycleInfoWindow cw)
             {
                 return;
             }
-            
-            Customer? customer = cw.SelectedCustomer;
-            if (cw.cbBicycles.SelectedItem is Bicycle bicycle)
+
+            // Alt tjekkes FØR vi sletter noget, så programmet aldrig crasher på tomme felter
+            if (cw.cbBicycles.SelectedItem is not Bicycle bicycle ||
+                cw.cbStatus.SelectedItem is not RepairStatus status ||
+                string.IsNullOrWhiteSpace(cw.tbBrand.Text) ||
+                string.IsNullOrWhiteSpace(cw.tbModel.Text) ||
+                !double.TryParse(cw.tbPrice.Text, out double price) ||
+                !DateTime.TryParse(cw.tbPickupDate.Text, out DateTime pickupDate))
             {
-                Datahandler dataHandler = cw.DataHandler;
+                MessageBox.Show("Udfyld alle felter korrekt, før du opdaterer sagen.");
+                return;
+            }
+
+            try
+            {
+                Customer customer = cw.SelectedCustomer;
                 Controller controller = cw.Controller;
 
-                Enum.TryParse<RepairStatus>(cw.cbStatus.SelectedItem.ToString(), out RepairStatus status);
-
                 controller.BicycleRespository.Remove(bicycle);
-                NextWindowCmd.Execute(parameter);
 
-                if (status != RepairStatus.Afhentet && customer != null)
+                if (status != RepairStatus.Afhentet)
                 {
                     Bicycle newBicycle = controller.RegisterBicycle(cw.tbBrand.Text, cw.tbModel.Text, customer);
-                    Repair newRepair = new Repair(cw.tbDiagnose.Text, status);
-                    Agreement newAgreement = new Agreement(int.Parse(cw.tbPrice.Text), DateTime.Parse(cw.tbPickupDate.Text));
-
-                    controller.RegisterRepair(newRepair, newBicycle);
-                    controller.RegisterAgreement(newAgreement, newBicycle);
+                    controller.RegisterRepair(new Repair(cw.tbDiagnose.Text, status), newBicycle);
+                    controller.RegisterAgreement(new Agreement(price, pickupDate), newBicycle);
 
                     MessageBox.Show("Sagen er nu opdateret.");
-                    return;
+                }
+                else
+                {
+                    MessageBox.Show("Sagen er nu slettet.");
                 }
 
-                MessageBox.Show("Sagen er nu slettet.");
-
+                NextWindowCmd.Execute(parameter);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show($"Noget gik galt i databasen: {ex.Message}");
             }
         }
     }
- }
-    
+}
