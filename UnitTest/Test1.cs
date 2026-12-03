@@ -65,7 +65,7 @@ namespace UnitTest
                 Assert.AreEqual(1, loadedCustomers?[0].Bicycles.Count);
                 Assert.AreEqual("Kildemoes", loadedCustomers?[0].Bicycles[0].Brand);
                 Assert.AreEqual("RTX 2090", loadedCustomers?[0].Bicycles[0].Model);
-                Assert.AreEqual(1, loadedCustomers?.Count);
+                Assert.AreEqual(1, loadBicycles?.Count);
             }
 
         }
@@ -75,14 +75,14 @@ namespace UnitTest
         {
             //ARRANGE
             Customer customer = new Customer(1, "Tobias Jensen", "22113344", "maja @example.dk");
+            Repair repair = new Repair("Ny bremse.");
+            Agreement agreement = new Agreement(100, new DateTime());
+
             if (_datahandler is not null && Controller is not null)
             {
                 //ACT
                 _datahandler.SaveCustomer(customer);
                 Bicycle bicycle = Controller.RegisterBicycle("Kildemoes", "RTX 2090", customer);
-
-                Repair repair = new Repair("Ny bremse.");
-                Agreement agreement = new Agreement(100, new DateTime());
 
                 Controller.RegisterRepair(repair, bicycle!);
                 Controller.RegisterAgreement(agreement, bicycle!);
