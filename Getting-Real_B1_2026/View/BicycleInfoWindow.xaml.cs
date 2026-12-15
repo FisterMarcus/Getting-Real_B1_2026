@@ -1,6 +1,7 @@
 using Getting_Real_B1_2026.Commands;
 using Getting_Real_B1_2026.Models;
 using Getting_Real_B1_2026.Models.repo;
+using Getting_Real_B1_2026.ViewModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -10,6 +11,13 @@ namespace Getting_Real_B1_2026.View
     public partial class BicycleInfoWindow : Window
     {
         public Customer? SelectedCustomer;
+
+        private BicycleInfoViewModel _bicycleInfoViewModel;
+        public BicycleInfoViewModel BicycleInfoViewModel
+        {
+            get { return _bicycleInfoViewModel; }
+        }
+
         private Datahandler _dataHandler;
         public Datahandler DataHandler
         {
@@ -41,6 +49,9 @@ namespace Getting_Real_B1_2026.View
             _repairRepository = new RepairRepository();
 
             _controller = new Controller(_agreementRepository, _bicycleRepository, _customerRepository, _repairRepository);
+
+            _bicycleInfoViewModel = new BicycleInfoViewModel(_controller);
+
             SelectedCustomer = customer;
             tbCustomerName.Text = customer.Name;
             tbPhoneNumber.Text = customer.PhoneNumber;
