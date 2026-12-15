@@ -17,8 +17,17 @@ namespace Getting_Real_B1_2026.Models.repo
             bicycles = _dataHandler.LoadBicycles(); // Vi fylder listen bicycles op med de cykler vi har i vores database.
         }
 
-        public Bicycle Add(int bicycleID,string brand, string model, Customer customer)
+        public Bicycle Add(string brand, string model, Customer customer)
         {
+            int bicycleID = 1;
+            foreach (Bicycle existingBicycle in bicycles)
+            {
+                if (existingBicycle.BicycleID >= bicycleID)
+                {
+                    bicycleID = existingBicycle.BicycleID + 1;
+                }
+            }
+
             Bicycle bicycle = new Bicycle(bicycleID, brand, model);
 
             bicycles.Add(bicycle);

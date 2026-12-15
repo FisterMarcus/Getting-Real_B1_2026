@@ -33,18 +33,7 @@ namespace Getting_Real_B1_2026.Models
 
         public Bicycle RegisterBicycle(string brand, string model, Customer customer)
         {
-            int bicycleID = _bicycleRepository.GetAll().Count + 1;
-            Bicycle? tempBicycle = _bicycleRepository.Get(bicycleID);
-
-            while (tempBicycle != null)
-            {
-                bicycleID++;
-                tempBicycle = _bicycleRepository.Get(bicycleID);
-            }
-
-            Bicycle bicycle = _bicycleRepository.Add(bicycleID, brand, model, customer);
-
-            return bicycle;
+            return _bicycleRepository.Add(brand, model, customer);
         }
 
         public void RegisterAgreement(Agreement agreement, Bicycle bicycle)
