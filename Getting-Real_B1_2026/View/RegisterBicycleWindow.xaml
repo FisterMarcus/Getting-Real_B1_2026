@@ -105,10 +105,10 @@
             <TextBlock x:Name="tbName" Grid.Column="1" FontSize="17" HorizontalAlignment="Left" Margin="118,36,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="316" Height="22"/>
             <TextBlock x:Name="tbPhoneNumber" Grid.Column="1" FontSize="14" HorizontalAlignment="Left" Margin="143,73,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="258" Height="22"/>
             <Label x:Name="lPrice" Grid.Column="1" Content="Pris DKK:" HorizontalAlignment="Left" Margin="73,117,0,0" VerticalAlignment="Top" Width="58"/>
-            <TextBox x:Name="tbDiagnose" Grid.Column="1" HorizontalAlignment="Left" Margin="60,238,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="381" Height="133" BorderBrush="DimGray" />
-            <TextBox x:Name="tbBrand" Grid.Column="1" HorizontalAlignment="Left" Margin="132,185,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="279" BorderBrush="DimGray" BorderThickness="1"/>
-            <TextBox x:Name="tbModel" Grid.Column="1" HorizontalAlignment="Left" Margin="132,152,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="279" BorderBrush="DimGray" BorderThickness="1"/>
-            <TextBox x:Name="tbPrice" Grid.Column="1" HorizontalAlignment="Left" Margin="132,121,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="279" BorderBrush="DimGray" BorderThickness="1"/>
+            <TextBox x:Name="tbDiagnose" Grid.Column="1" Text="{Binding Diagnose, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="60,238,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="381" Height="133" BorderBrush="DimGray" />
+            <TextBox x:Name="tbBrand" Grid.Column="1" Text="{Binding Brand, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="132,185,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="279" BorderBrush="DimGray" BorderThickness="1"/>
+            <TextBox x:Name="tbModel" Grid.Column="1" Text="{Binding Model, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="132,152,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="279" BorderBrush="DimGray" BorderThickness="1"/>
+            <TextBox x:Name="tbPrice" Grid.Column="1" Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="132,121,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="279" BorderBrush="DimGray" BorderThickness="1"/>
             <Rectangle HorizontalAlignment="Left" Height="20" Margin="272,205,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
             <Rectangle HorizontalAlignment="Left" Height="20" Margin="251,205,0,0" Stroke="Black" VerticalAlignment="Top" Width="1"/>
         </Grid>
